@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Research recipes, compare ingredients, and keep small-batch records for deodorants, lotions, and balms."
+    />
+    <meta name="theme-color" content="#e2d3ef" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Resolve the saved theme before styles and page content are painted.
+      (() => {
+        let preference = "auto";
+        try {
+          preference = localStorage.getItem("cosmetics-research-theme");
+        } catch {}
+        document.documentElement.dataset.theme =
+          preference === "light" || preference === "dark"
+            ? preference
+            : matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+      })();
+    </script>
+    <title>Balanced Batches · Cosmetic formulation</title>
+    <link rel="icon" type="image/svg+xml" href="./mark.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.ts"></script>
+  </head>
+  <body>
+    <dialog class="tool-switcher" id="tool-switcher" aria-labelledby="tool-switcher-title">
+      <div class="tool-switcher-heading">
+        <h2 id="tool-switcher-title">Find a tool</h2>
+        <button class="button" id="tool-switcher-close" aria-label="Close tool search">
+          Close
+        </button>
+      </div>
+      <label class="field"
+        >Search tools<input
+          type="search"
+          id="tool-search"
+          maxlength="100"
+          placeholder="Try scent, batch, or ingredients"
+          autocomplete="off"
+          aria-controls="tool-results"
+          aria-describedby="tool-result-count"
+      /></label>
+      <p class="caption" id="tool-result-count" role="status"></p>
+      <nav id="tool-results" aria-label="Matching tools"></nav>
+      <p class="caption tool-switcher-hint">Ctrl / ⌘ K to open · Esc to close</p>
+    </dialog>
+    <a class="skip" href="#main">Skip to workspace</a>
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="Balanced Batches home"
+        ><img class="brand-mark" src="./mark.svg" width="48" height="48" alt="" /><span
+          >BALANCED<br /><b>BATCHES</b></span
+        ></a
+      >
+      <button
+        class="tool-switcher-open"
+        id="tool-switcher-open"
+        aria-haspopup="dialog"
+        aria-controls="tool-switcher"
+      >
+        Find a tool <span aria-hidden="true">⌕</span>
+      </button>
+      <label class="theme-control">
+        <span>Theme</span>
+        <select id="theme-preference" aria-describedby="theme-auto-help">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <span class="sr-only" id="theme-auto-help">Auto follows your browser color preference.</span>
+      <label class="workspace-select" for="workspace-select"
+        >Workspace
+        <select id="workspace-select"></select>
+      </label>
+      <nav aria-label="Workspace">
+        <div
+          class="nav-group"
+          role="group"
+          aria-labelledby="nav-workspace"
+          data-nav-group="Workspace"
+        >
+          <h2 class="nav-group-title" id="nav-workspace">Workspace</h2>
+          <a href="#home" data-view="home"
+            ><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="m3 11 9-8 9 8M5 10v11h14V10M9 21v-8h6v8" /></svg
+            >Workspace home</a
+          >
+          <a href="#library" data-view="library"
+            ><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 4h16v16H4zM8 4v16M11 8h6M11 12h6M11 16h4" /></svg
+            >Formula library</a
+          >
+          <a href="#production" data-view="production"
+            ><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 3v17m-5 1h10M4 7h16M6 7l-3 7h6L6 7Zm12 0-3 7h6l-3-7Z" />
+            </svg>
+            Batch records</a
+          >
+          <a href="#experiments" data-view="experiments"
+            ><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />
+            </svg>
+            Batch comparisons</a
+          >
+        </div>
+        <div
+          class="nav-group"
+          role="group"
+          aria-labelledby="nav-formulate"
+          data-nav-group="Formulate"
+        >
+          <h2 class="nav-group-title" id="nav-formulate">Formulate</h2>
+          <a href="#start" data-view="start"
+            ><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm4 5-2 6-6 2 2-6 6-2Z" />
+            </svg>
+            First batch guide</a
+          >
+          <a href="#compare" data-view="compare"
+            ><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 19V5m0 14h16M8 16v-4m5 4V8m5 8V4" />
+            </svg>
+            Deodorant recipes</a
+          >
+          <a href="#lab" data-view="lab"
+            ><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M9 3h6m-5 0v6L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2L14 9V3M7 15h10" />
+            </svg>
+            Deodorant calculator</a
+          >
+          <a href="#lotions" data-view="lotions"
+            ><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 3S5 11 5 15a7 7 0 0 0 14 0c0-4-7-12-7-12Z" />
+            </svg>
+            Lotions</a
+          >
+          <a href="#balms" data-view="balms"
+            ><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M5 8h14v12H5zM4 4h16v4H4zM8 12h8" />
+            </svg>
+            Balms &amp; butters</a
+          >
+          <a href="#scents" data-view="scents"
+            ><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M12 21c-4-3-6-7-4-11 1-2 3-3 4-6 1 3 3 4 4 6 2 4 0 8-4 11Zm0-13v13M6 13c-2 0-3-1-4-3 2 0 4 0 5 2m11 1c2 0 3-1 4-3-2 0-4 0-5 2"
+              />
+            </svg>
+            Scent studio</a
+          >
+          <a href="#ingredients" data-view="ingredients"
+            ><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 5h16v14H4zM9 5v14M4 10h16M4 15h16" />
+            </svg>
+            Ingredients</a
+          >
+        </div>
+        <div
+          class="nav-group"
+          role="group"
+          aria-labelledby="nav-reference"
+          data-nav-group="Reference"
+        >
+          <h2 class="nav-group-title" id="nav-reference">Reference</h2>
+          <a href="#practice" data-view="practice"
+            ><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1m0-15c3-2 6-2 9-1v15c-3-1-6-1-9 1V5Z" />
+            </svg>
+            Research &amp; practice</a
+          >
+          <a href="#audit" data-view="audit"
+            ><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="m3 6 1 1 2-2m3 1h12M3 12h3m3 0h12M3 18h3m3 0h12" />
+            </svg>
+            Deodorant findings</a
+          >
+          <a href="#glossary" data-view="glossary"
+            ><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5" />
+            </svg>
+            Glossary</a
+          >
+          <a href="#sources" data-view="sources"
+            ><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M13 3h8v8m0-8L11 13M9 5H4v15h15v-5" />
+            </svg>
+            Sources</a
+          >
+        </div>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <main id="main" tabindex="-1">
+        <p class="sr-only" id="toast-status" role="status" aria-atomic="true"></p>
+        <section id="view-home" class="view"></section>
+        <section id="view-start" class="view" hidden></section>
+        <section id="view-compare" class="view" hidden>
+          <div class="page-title">
+            <div>
+              <p class="eyebrow">DEODORANT</p>
+              <h1>Deodorant recipes</h1>
+              <p>
+                <span id="deodorant-recipe-count">7</span> oil-based recipes compared by weight.
+              </p>
+            </div>
+            <a class="button primary" href="#lab">Batch calculator</a>
+          </div>
+          <p class="research-note">
+            These are recipe comparisons; performance hasn’t been tested head-to-head. Source-page
+            ratings observed October 13, 2026 are popularity signals, not evidence of efficacy or
+            safety.
+            <a href="#audit">Research findings</a>.
+          </p>
+          <div class="compare-layout">
+            <div class="panel chart-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">COMPOSITION</p>
+                  <h2>Ingredients by weight</h2>
+                </div>
+                <span class="badge">ESTIMATED MASS</span>
+              </div>
+              <div class="chart-toolbar">
+                <div class="segmented" aria-label="Comparison chart">
+                  <button id="composition-button" aria-pressed="true">Composition</button
+                  ><button id="ratio-button" aria-pressed="false">Soda : starch</button>
+                </div>
+                <label class="compact-select"
+                  >Sort by
+                  <select id="sort">
+                    <option value="source">Recipe order</option>
+                    <option value="soda">Baking soda</option>
+                    <option value="powder">Powder load</option>
+                  </select></label
+                >
+              </div>
+              <div id="chart"></div>
+              <div id="legend" class="legend"></div>
+              <p id="chart-note" class="caption">Select a recipe for its quantities and method.</p>
+              <div class="chart-foot">
+                <span>Volume conversions are estimates.</span
+                ><button class="text-button" id="show-assumptions" aria-controls="assumptions">
+                  Edit conversions
+                </button>
+              </div>
+            </div>
+            <section
+              class="panel detail-panel"
+              id="formula-detail"
+              aria-labelledby="formula-detail-title"
+              aria-live="polite"
+            ></section>
+          </div>
+          <details id="assumptions" class="panel assumptions">
+            <summary>
+              <span>Spoon-to-weight conversions</span
+              ><span class="caption">Editable grams per tablespoon</span>
+            </summary>
+            <div class="details-body">
+              <p>
+                Weigh a level tablespoon of your ingredient to update its estimate. Recipes already
+                given by weight stay fixed. All presets omit added fragrance.
+              </p>
+              <div id="factors" class="factor-grid"></div>
+              <label class="field oil-input"
+                >Classic paste coconut oil
+                <select id="oil-tbsp">
+                  <option value="5">5 tbsp · lower source amount</option>
+                  <option value="5.5" selected>5½ tbsp · midpoint</option>
+                  <option value="6">6 tbsp · upper source amount</option>
+                </select></label
+              ><button class="button" id="reset-factors">Reset conversions</button>
+              <p class="caption">Updates references; adjusted batches keep their proportions.</p>
+            </div>
+          </details>
+          <div class="panel spray-panel">
+            <div>
+              <p class="eyebrow">SPRAY / VOLUME DILUTION</p>
+              <h2>Alcohol-and-vinegar spray dilution</h2>
+              <p>
+                The source mixes 30 mL spirit with 15 mL vinegar. This example uses volume rather
+                than weight and only estimates dilution.
+                <a
+                  href="https://www.almostzerowaste.com/diy-deodorant-recipes/"
+                  target="_blank"
+                  rel="noopener"
+                  >Recipe source</a
+                >
+              </p>
+            </div>
+            <div class="spray-controls">
+              <label class="field"
+                >Spirit alcohol (% ABV)<input
+                  id="spray-abv"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="50" /></label
+              ><label class="field"
+                >Batch volume (mL)<input
+                  id="spray-volume"
+                  type="number"
+                  min="5"
+                  max="500"
+                  step="1"
+                  value="45" /></label
+              ><label class="field"
+                >Vinegar acidity (%)<input
+                  id="vinegar-acid"
+                  type="number"
+                  min="0"
+                  max="10"
+                  step="0.1"
+                  value="5"
+              /></label>
+            </div>
+            <div id="spray-result" aria-live="polite"></div>
+            <p class="caption spray-foot">
+              Volumes are treated as additive. The result estimates dilution, not measured final
+              volume or pH. This arithmetic example does not establish skin safety, efficacy, or
+              stability. Alcohol and vinegar can sting or irritate; avoid applying them to broken,
+              inflamed, or freshly shaved skin. Essential oils are omitted because this recipe has
+              no solubilizer.
+            </p>
+          </div>
+        </section>
+        <section id="view-lab" class="view" hidden>
+          <div class="page-title">
+            <div>
+              <p class="eyebrow">DEODORANT</p>
+              <h1>Deodorant batch calculator</h1>
+              <p>Scale a recipe or adjust its proportions.</p>
+            </div>
+            <div class="button-row">
+              <button class="button primary" id="prepare-deodorant">Open batch record</button
+              ><button class="button" id="export-lab">Download batch CSV</button>
+            </div>
+          </div>
+          <div class="lab-layout">
+            <div class="panel lab-controls">
+              <div class="panel-heading">
+                <h2>Recipe settings</h2>
+                <span class="badge">NO ADDED FRAGRANCE</span>
+              </div>
+              <label class="field">Reference recipe<select id="preset"></select></label
+              ><label class="field"
+                >Batch size (g)<input
+                  type="number"
+                  id="batch-size"
+                  min="5"
+                  max="500"
+                  step="1"
+                  value="30"
+              /></label>
+              <div class="slider-head">
+                <span>Ingredient parts by weight</span
+                ><button id="reset-lab" class="text-button">Reset to reference</button>
+              </div>
+              <p class="caption">
+                Two parts weigh twice as much as one part.
+                <a href="#glossary/parts">About parts</a>.
+              </p>
+              <div id="ingredient-controls"></div>
+            </div>
+            <div class="lab-results">
+              <div class="panel batch-card" id="batch-result"></div>
+              <p class="sr-only" id="batch-status" role="status" aria-atomic="true"></p>
+              <div class="panel recipe-table">
+                <div class="panel-heading">
+                  <h2 id="batch-table-title">Ingredient weights</h2>
+                </div>
+                <div
+                  id="batch-table"
+                  role="region"
+                  aria-labelledby="batch-table-title"
+                  aria-describedby="batch-table-note"
+                  tabindex="0"
+                ></div>
+                <p id="batch-table-note" class="caption">
+                  Changes are relative to the reference recipe. Weights are rounded to 0.01 g. Check
+                  your scale’s resolution in the batch record.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="panel experiment-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">COMPARISON / A, B, C</p>
+                <h2>Compare three proportions</h2>
+              </div>
+              <button class="button primary" id="export-series">Download comparison CSV</button>
+            </div>
+            <div class="experiment-controls">
+              <label class="field"
+                >Ingredient to change<select id="experiment-variable">
+                  <option value="soda">Soda replaces arrowroot</option>
+                  <option value="wax">Wax replaces coconut oil</option>
+                  <option value="shea">Shea replaces coconut oil</option>
+                </select></label
+              ><label class="field"
+                >Low amount (% by weight)<input
+                  id="level-low"
+                  type="number"
+                  min="0"
+                  step="0.5"
+                  value="0" /></label
+              ><label class="field"
+                >High amount (% by weight)<input
+                  id="level-high"
+                  type="number"
+                  min="0"
+                  step="0.5"
+                  value="15"
+              /></label>
+            </div>
+            <p id="experiment-explanation" class="caption"></p>
+            <div id="series-result" aria-live="polite"></div>
+            <ul class="comparison-steps">
+              <li>
+                Keep materials, mixing, containers, and cooling the same. Label A, B, C and record
+                weights.
+              </li>
+              <li>Check spread, grit, oil separation, and marks on matching fabric swatches.</li>
+              <li>
+                Check at 24 hours and 7 days. Keep temperature, applied amount, timing, and washing
+                consistent.
+              </li>
+            </ul>
+            <p class="caption experiment-foot">
+              For skin-use testing, see the <a href="#audit">testing guidance</a>.
+            </p>
+          </div>
+        </section>
+        <section id="view-lotions" class="view cosmetics-view" hidden></section>
+        <section id="view-ingredients" class="view ingredients-view" hidden></section>
+        <section id="view-balms" class="view cosmetics-view" hidden></section>
+        <section id="view-scents" class="view scents-view" hidden></section>
+        <section id="view-production" class="view production-view" hidden></section>
+        <section id="view-experiments" class="view experiments-view" hidden></section>
+        <section id="view-practice" class="view" hidden></section>
+        <section id="view-glossary" class="view" hidden></section>
+        <section id="view-audit" class="view" hidden>
+          <div class="page-title">
+            <div>
+              <p class="eyebrow">DEODORANT RESEARCH</p>
+              <h1>Research findings</h1>
+              <p>Findings from the recipe and ingredient research.</p>
+              <p class="caption" id="audit-review-date"></p>
+            </div>
+            <div>
+              <a class="button" href="./deodorant-research.md" download>Download current report</a>
+            </div>
+          </div>
+          <div class="audit-intro">
+            <div>
+              <h2>Interpretation of current evidence</h2>
+              <p>
+                The recipes offer different textures, packaging options, and ingredient exposures.
+                The available evidence does not identify a best-performing formula.
+              </p>
+            </div>
+            <div>
+              <h3>Research scope</h3>
+              <p>
+                Six recipe sources were checked for quantities, methods, and rating attribution,
+                alongside FDA, AAD, and NCI guidance and underarm studies of bicarbonate and
+                magnesium. This was a targeted review, not a systematic review.
+              </p>
+            </div>
+          </div>
+          <div id="audit-list" class="audit-list"></div>
+          <div class="section-title">
+            <p class="eyebrow">FURTHER RESEARCH</p>
+            <h2>Additional studies and their limitations</h2>
+          </div>
+          <div id="evidence-cards" class="evidence-grid"></div>
+          <div class="panel guidance">
+            <h2>What to measure separately</h2>
+            <p>
+              The calculators describe composition. Odor protection, skin tolerance, microbial
+              quality, and temperature behavior need their own tests. For an oil-and-powder mixture,
+              pH measured in a water extract depends on the extraction method.
+            </p>
+            <h3>Before a skin-use experiment</h3>
+            <p>
+              Follow
+              <a
+                href="https://www.aad.org/public/everyday-care/skin-care-secrets/prevent-skin-problems/test-skin-care-products/"
+                target="_blank"
+                rel="noopener"
+                >AAD’s small-area testing guidance</a
+              >: twice daily for 7–10 days, stopping and washing off if a reaction develops. A
+              successful check does not rule out later allergy or underarm irritation. Use intact
+              skin, start fragrance-free, and avoid known triggers. Recurrent or severe reactions
+              warrant a dermatologist’s assessment.
+            </p>
+          </div>
+        </section>
+        <section id="view-sources" class="view" hidden>
+          <div class="page-title">
+            <div>
+              <p class="eyebrow">REFERENCES</p>
+              <h1>Source library</h1>
+              <p>Recipes, studies, supplier documents, and production guidance.</p>
+            </div>
+            <span class="badge" id="source-count"></span>
+          </div>
+          <p class="source-intro">
+            Each entry identifies the evidence inspected, its source, and any unresolved questions.
+          </p>
+          <div class="source-tools">
+            <label class="field" for="source-search"
+              >Search sources
+              <input
+                id="source-search"
+                type="search"
+                maxlength="300"
+                placeholder="Ingredient, author, or method"
+                autocomplete="off"
+                aria-controls="source-list"
+              />
+            </label>
+            <label class="field" for="source-ingredient"
+              >Ingredient notes
+              <select id="source-ingredient" aria-controls="source-list"></select>
+            </label>
+            <label class="field" for="source-kind"
+              >Document type
+              <select id="source-kind" aria-controls="source-list"></select>
+            </label>
+            <button class="button" id="source-reset">Reset filters</button>
+            <p class="caption" id="source-search-status" role="status"></p>
+          </div>
+          <div id="source-linked" class="reference-linked" hidden>
+            <p>A linked source is shown outside your current filters.</p>
+            <button class="button" id="source-return">Return to filtered results</button>
+          </div>
+          <p id="source-empty" class="panel source-empty" hidden>No sources match this search.</p>
+          <div id="source-list" class="source-list"></div>
+        </section>
+        <section id="view-library" class="view" hidden></section>
+        <footer>
+          <span>Balanced Batches</span><a href="#glossary">Glossary</a
+          ><a href="#sources">Sources</a>
+        </footer>
+        <div id="toast" hidden>
+          <span id="toast-message"></span
+          ><button id="toast-dismiss" type="button" aria-label="Dismiss notification">×</button>
+        </div>
+      </main>
+    </div>
+    <noscript
+      ><p class="noscript">
+        Enable JavaScript to use the comparisons and formulation calculator.
+        <a href="./deodorant-research.md">Read the current deodorant research</a>.
+      </p></noscript
+    >
+  </body>
+</html>

@@ -1,0 +1,51 @@
+# Balanced Batches
+
+A browser workspace for small-batch cosmetic formulation and research. Compare deodorant, lotion,
+and balm recipes, adjust formulas by weight, plan essential-oil blends, and record what happened in
+each batch.
+
+## Run locally
+
+Use Node.js 24.22.3+ within 24.x (LTS) or 26.13.1+ within 26.x (Current).
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by the development server.
+
+## Start working
+
+- **First batch guide** walks through weighing, making, and taking notes on a learning batch.
+- **Ingredients** explains material choices and opens formulas for additions or substitutions.
+- **Formula library**, **Batch records**, and **Batch comparisons** connect formula versions with
+  actual weights, observations, and results from fresh batches.
+- **Sources** links recipes and ingredient notes to their references and explains what each source
+  supports. The research focuses on natural materials, with synthetic alternatives for comparison.
+
+Saved work stays in your browser. Save or download drafts before closing their tab, and export a
+workspace backup before moving to another browser or site address. [Data and backups](docs/data-and-backups.md)
+
+## Documentation
+
+| To…                                                              | Read                                                                           |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Make a first learning batch                                      | [First-batch guide](docs/first-batch.md)                                       |
+| Make formulas, record batches, and compare results               | [User guide](docs/user-guide.md)                                               |
+| Save, back up, and import your work                              | [Data and backups](docs/data-and-backups.md)                                   |
+| Run checks, build, or publish the site                           | [Development and publishing](docs/development.md)                              |
+| Prepare the first public source snapshot                         | [Source export](docs/development.md#export-source-for-a-new-public-repository) |
+| Find modules and understand the implementation                   | [Architecture](docs/architecture.md)                                           |
+| Understand ratios, weighing checks, and comparison summaries     | [Calculations](docs/calculations.md)                                           |
+| Find recipe sources, ingredient research, and the current report | [Research](docs/research/README.md)                                            |
+| Maintain themes, navigation, and wording                         | [Interface conventions](docs/interface.md)                                     |
+| Find past audits and verification results                        | [Review archive](docs/reviews/README.md)                                       |
+
+## Licensing
+
+- Original code is licensed under [Apache 2.0](LICENSE).
+- Original visual assets are dedicated to the public domain under [CC0 1.0](CC0-1.0.txt).
+
+The project itself is noncommercial. Both terms permit commercial reuse of the covered material.
+See [NOTICE](NOTICE) for the scope of each grant.
