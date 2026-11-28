@@ -52,8 +52,8 @@ The [research index](research/README.md#current-report) records its checksum.
 
 ### GitHub Pages
 
-1. Push the [public source export](#export-source-for-a-new-public-repository) to the new repository's
-   `main` branch.
+1. Push the changes you want to publish to `main` in
+   [Soapbook/BalancedBatches](https://github.com/soapbook/BalancedBatches).
 2. In **Settings → Pages**, choose **GitHub Actions** as the source.
 3. In **Actions → Publish GitHub Pages**, choose **Run workflow** from `main`. Use the same workflow
    to publish later updates. It runs the project checks, builds with Vite, and deploys `dist/`.
@@ -78,9 +78,10 @@ their work before the move. [Move to a new site address](data-and-backups.md#mov
 
 ## Export source for a new public repository
 
-The initial public repository starts from a reviewed export of the private development repository.
-The development history contains third-party formulations removed during release preparation and
-retains the original August 31 research report. Keep that history in the private repository.
+Balanced Batches moved to [Soapbook/BalancedBatches](https://github.com/soapbook/BalancedBatches)
+using a reviewed source export. The earlier private development repository retains the original
+August 31 research report and third-party formulations removed during release preparation. Keep
+that history private.
 
 With the reviewed commit checked out in the private repository, run this block in Bash. The
 [archive attributes](../.gitattributes) exclude the original report and local configuration.
@@ -106,6 +107,5 @@ permissions before adding complete published formulations, source documents, or 
 [Preset source review](research/README.md#preset-source-review--november-26-2026) ·
 [Licensing notice](../NOTICE)
 
-Create an empty public `balanced-batches` repository on GitHub. Commit the reviewed files in the
-new checkout, point its `origin` at the public repository, and push `main`. Follow the
-[GitHub Pages steps](#github-pages) to publish the app.
+To repeat the export for another repository, commit the reviewed files in the new checkout, set
+`origin` to the empty repository, and push `main`.

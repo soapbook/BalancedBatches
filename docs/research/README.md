@@ -20,8 +20,8 @@ Use this index to find the [current deodorant report](#current-report),
 ## Current report
 
 [Current deodorant report](deodorant-report.md) summarizes the maintained findings and is published
-as `deodorant-research.md`. The original August 31, 2026 report is preserved in the development
-repository. It contains superseded advice and stays outside site builds and
+as `deodorant-research.md`. The original August 31, 2026 report is preserved in the earlier private
+development repository. It contains superseded advice and stays outside site builds and
 [public source exports](../development.md#export-source-for-a-new-public-repository). The public
 snapshot carries the current report, citations, and maintained research data.
 
