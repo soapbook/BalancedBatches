@@ -29,8 +29,10 @@ configuration belongs outside Git.
 
 [package.json](../package.json) and [package-lock.json](../package-lock.json) pin the tooling. Node's
 built-in TypeScript support runs tests and the build script; `tsc` checks their types. The
-[GitHub workflow](../.github/workflows/check.yml) runs installation, checks, and the build. There
-are no application runtime dependencies. Keep generated `dist/` output out of Git.
+[GitHub check workflow](../.github/workflows/check.yml) runs installation, checks, and the build
+on pushes to `main`. Run `npm run check` and `npm run build` locally before submitting a pull
+request. The repository's Actions policy allows only push and manual dispatch events. There are no
+application runtime dependencies. Keep generated `dist/` output out of Git.
 
 Vite warns when a minified JavaScript chunk exceeds 600 kB. The entry bundle contains all tools,
 and most views render when first opened. When checking startup performance, measure a cold home
