@@ -14,7 +14,7 @@ import {
 } from "./navigation.ts";
 import { workspaceRoute, canonicalWorkspaceHash, type WorkspaceRoute } from "./navigation-model.ts";
 import { downloadName } from "./download-name.ts";
-import type { Amounts, CsvRows, Notify } from "./types.ts";
+import type { Amounts, CsvRows, Formula, Notify } from "./types.ts";
 import { element, required, errorMessage } from "./dom.ts";
 import { ingredients, formulas, sources, audit, reviewDate } from "./data.ts";
 import { defaults, normalize, recipeWeights, metrics, scale, experiment, spray } from "./model.ts";
@@ -24,6 +24,8 @@ import { productionSources, deodorantFormula } from "./production-data.ts";
 import { initPractice, initProduction } from "./production.ts";
 import { scentSources } from "./scent-data.ts";
 import { initScents } from "./scents.ts";
+import { initRecipeFragrance } from "./recipe-fragrance.ts";
+import type { RecipeFragranceChoice } from "./recipe-fragrance-model.ts";
 import { methodsSources } from "./methods-data.ts";
 import { initExperiments } from "./experiments.ts";
 import { ingredientSources } from "./ingredient-data.ts";
@@ -64,6 +66,7 @@ const state = {
   low: 0,
   high: 15,
 };
+let refreshDeodorantFragrance: (() => void) | undefined;
 let validBatch: { p: Amounts; grams: Amounts } | null = null;
 let validSeries: ReturnType<typeof experiment> | null = null;
 function stack(p: Amounts, cls = "") {
@@ -412,6 +415,7 @@ function renderBatch() {
   }
   const announcement = $("batch-status");
   if (announcement.textContent !== status) announcement.textContent = status;
+  refreshDeodorantFragrance?.();
   renderSeries();
 }
 function suggestLevels() {
@@ -655,6 +659,8 @@ function mountOnce<T>(init: () => T) {
 const shared = { link, source, csvDownload, notify };
 const prepareBatch: ReturnType<typeof initProduction>["loadFormula"] = (...args) =>
   production().loadFormula(...args);
+const prepareFragranceBatch = (formula: Formula, batch: number, choice: RecipeFragranceChoice) =>
+  prepareBatch(formula, batch, {}, choice);
 const planComparison: ReturnType<typeof initExperiments>["loadFormula"] = (...args) =>
   experiments().loadFormula(...args);
 const saveFormula: ReturnType<typeof initLibrary>["captureFormula"] = (...args) =>
@@ -682,7 +688,13 @@ const library = mountOnce(() =>
   }),
 );
 const cosmetics = mountOnce(() =>
-  initCosmetics({ ...shared, sendToProduction: prepareBatch, saveFormula, editFormula }),
+  initCosmetics({
+    ...shared,
+    sendToProduction: prepareBatch,
+    prepareFragranceBatch,
+    saveFormula,
+    editFormula,
+  }),
 );
 const glossary = mountOnce(initGlossary);
 const sourceBrowser = mountOnce(() => initSourceBrowser(allSources));
@@ -723,6 +735,9 @@ $("prepare-deodorant").addEventListener("click", () => {
     notify("Correct the deodorant formula before preparing a record.", { persistent: true });
     return;
   }
+  prepareBatch(currentDeodorantFormula(), state.batch);
+});
+function currentDeodorantFormula() {
   const formula = deodorantFormula(
     state.preset,
     required(validBatch).p,
@@ -735,8 +750,14 @@ $("prepare-deodorant").addEventListener("click", () => {
     ingredients.map((i) => `${i.name} ${state.factors[i.id]}`).join("; ") +
     (state.preset === "classic" ? `. Classic coconut oil assumption: ${state.oil} tbsp.` : ".") +
     " Spoon-based source measures use these assumptions; explicitly weighed source measures do not.";
-  prepareBatch(formula, state.batch);
-});
+  return formula;
+}
+refreshDeodorantFragrance = initRecipeFragrance(
+  $("deodorant-fragrance"),
+  () => validBatch && { formula: currentDeodorantFormula(), batch: state.batch },
+  prepareFragranceBatch,
+  link,
+);
 // Browser tool support is optional. It uses the same calculations as the interface.
 const context = (
   document as Document & {

@@ -59,7 +59,7 @@ other amounts fixed and adjust the remaining water or oil; their bounds retain f
 and any enforced source limit. An incomplete numeric entry stays intact until you change it.
 **Save to Formula library** saves the current mixture through the usual name and change-note form.
 **Edit in workbench** opens a separate draft for additions or substitutions, retaining the recipe's
-material names, percentages, method, and batch size. **Open batch record** prepares the current mixture.
+material names, percentages, method, and batch size. **Open base batch record** prepares the current base mixture.
 On the Comparison screen, **Open sample A/B/C batch** prepares that sample directly without
 retyping its proportions. The comparison settings and observations stay in place.
 
@@ -84,6 +84,15 @@ closing the tab and share it with other tabs. Adding an ingredient from the ingr
 opens its amount field in the workbench; adding one already present returns to its existing row.
 Comparison plans support up to 500 g per test batch. Larger workbench mixtures open a comparison at
 500 g while retaining their original workbench batch size.
+
+### Choose fragrance from a recipe
+
+The deodorant, lotion, and balm calculators offer **Optional fragrance** beside the base weights.
+Choose a documented fragrance oil, then select a suggested amount to open a separate batch record
+at the current recipe size. Its weighing sheet includes the fragrance and deducts the same
+weight from the carrier. The supplier document, exact product identity, and use category travel
+with the batch. Base CSVs and ingredient comparisons use the no-added-fragrance recipe. Use the
+scented batch record to export the variation or enter another documented fragrance.
 
 ### Plan a scent trial
 

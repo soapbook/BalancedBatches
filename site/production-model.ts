@@ -319,6 +319,10 @@ export function checkActualFragrance(
   return { ...checkFragrance(total, actual, constituents, category), total };
 }
 
+export function fragranceTrialLevels(category: "2" | "5A") {
+  return category === "2" ? [0, 0.1, 0.25] : [0, 0.1, 0.25, 0.5];
+}
+
 /** Planning levels for an off-skin comparison of one supplied fragrance oil. */
 export function fragranceTrials(record: BatchRecord, batch: number) {
   const { formula, category, oils, constituents, settings } = record;
@@ -343,8 +347,7 @@ export function fragranceTrials(record: BatchRecord, batch: number) {
   const recordedWeights = Object.values(record.materials).some(
     (material) => material.actual !== null,
   );
-  const levels = category === "2" ? [0, 0.1, 0.25] : [0, 0.1, 0.25, 0.5];
-  return levels.map((percent) => {
+  return fragranceTrialLevels(category).map((percent) => {
     let reason = "";
     let scaleNote = "";
     let grams = 0;

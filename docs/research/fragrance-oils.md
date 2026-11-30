@@ -43,6 +43,13 @@ phototoxicity and the combined use of specified furocoumarin-containing extracts
 concentration, and supplier specifications matter. [IFRA guidance](https://ifrafragrance.org/using-the-standards) ·
 [Expressed bergamot standard](https://d3t14p1xronwr0.cloudfront.net/docs/standards/IFRA_STD_087.pdf)
 
+The recipe calculators offer these two exact supplier products as examples with different scent
+profiles. Ray of Sunshine is fruity and citrus-forward. Sandalwood Mint combines mint, florals,
+and woods. The descriptions come from the supplier, and the suggested quantities below are
+project-selected comparison points. Confirm the current documents for the material in hand.
+[Ray of Sunshine product page](https://www.brambleberry.com/shop-by-product/scents/fragrance-oils/ray-of-sunshine-fragrance-oil/V001351.html) ·
+[Sandalwood Mint product page](https://www.brambleberry.com/shop-by-product/scents/fragrance-oils/fresh-fragrances/sandalwood-mint-fragrance-oil---7-oz/IB007725.html)
+
 ## Skin response
 
 Direct irritation and allergic contact dermatitis are different outcomes. Contact allergy involves

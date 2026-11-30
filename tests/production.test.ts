@@ -18,6 +18,7 @@ import {
   waterTopUp,
 } from "../site/production-model.ts";
 import { sources } from "../site/data.ts";
+import { recipeFragranceOptions } from "../site/recipe-fragrance-model.ts";
 import { cosmeticSources } from "../site/cosmetics-data.ts";
 const close = (a: number | null | undefined, b: number) => {
   assert.ok(typeof a === "number");
@@ -322,4 +323,38 @@ test("New production sources and research findings resolve without duplicate IDs
   for (const f of refs) assert.ok(ids.has(f.source));
   for (const finding of practiceFindings) for (const id of finding.refs) assert.ok(ids.has(id), id);
   for (const s of productionSources) assert.ok(s.url.startsWith("https://"));
+});
+
+test("Recipe fragrance choices carry the exact SKU, use limit, and batch weight", () => {
+  const deodorant = required(refs.find((formula) => formula.category === "deodorant"));
+  const body = required(refs.find((formula) => formula.category === "lotion"));
+  const sourceId = "fo-ray-of-sunshine";
+  const trials = required(recipeFragranceOptions(deodorant, 30, sourceId)).levels;
+  assert.deepEqual(
+    trials.map(({ choice }) => choice.percent),
+    [0.1, 0.25],
+  );
+  const { choice, grams } = trials[1];
+  close(grams, 0.075);
+  assert.match(choice.oil.name, /V001351/);
+  assert.equal(choice.oil.docCategory, "2");
+  assert.equal(choice.oil.limit, 1.15);
+  assert.match(choice.oil.document, /2024-07-03.*https:\/\//);
+  const planned = fragranceFormula(deodorant, choice.percent, [choice.oil]);
+  close(total(planned), 100);
+  close((required(planned.find((item) => item.id === choice.oil.id)).percent * 30) / 100, grams);
+  const bodyTrials = required(recipeFragranceOptions(body, 30, sourceId)).levels;
+  assert.equal(bodyTrials[2].choice.percent, 0.5);
+  assert.equal(bodyTrials[2].choice.oil.docCategory, "5A");
+  assert.equal(bodyTrials[2].choice.oil.limit, 5.5);
+  assert.equal(recipeFragranceOptions(body, 30, "unknown"), null);
+
+  const adjusted = structuredClone(deodorant);
+  required(adjusted.items.find((item) => item.id === adjusted.replacement)).percent = 0.15;
+  assert.deepEqual(
+    required(recipeFragranceOptions(adjusted, 30, sourceId)).levels.map(
+      ({ choice }) => choice.percent,
+    ),
+    [0.1],
+  );
 });

@@ -24,6 +24,7 @@ import { navigationKey, productionRecordId } from "./navigation-model.ts";
 import { glossaryLink } from "./glossary-data.ts";
 import { downloadName } from "./download-name.ts";
 import { scentReference } from "./scent-reference.ts";
+import type { RecipeFragranceChoice } from "./recipe-fragrance-model.ts";
 import type {
   BatchRecord,
   BatchSettings,
@@ -1341,7 +1342,12 @@ export function initProduction({
       extension,
     );
   }
-  function loadFormula(formula: Formula, batch?: number, notes: Record<string, string> = {}) {
+  function loadFormula(
+    formula: Formula,
+    batch?: number,
+    notes: Record<string, string> = {},
+    fragrance?: RecipeFragranceChoice,
+  ) {
     remember();
     record = newRecord(formula);
     savedVersion = null;
@@ -1352,9 +1358,14 @@ export function initProduction({
       record.settings.retain = 0;
       record.settings.loss = 0;
     }
+    if (fragrance) {
+      record.oils[0] = { ...fragrance.oil };
+      record.settings.eo = fragrance.percent;
+      record.notes.version = notes.version || "Recipe fragrance comparison · off-skin scent trial.";
+    }
     dirty = true;
     render();
-    openScreen("production-recipe");
+    openScreen(fragrance ? "production-weigh" : "production-recipe");
     notify("Batch record opened.");
   }
   function openWorkingCopy(next: BatchRecord) {
