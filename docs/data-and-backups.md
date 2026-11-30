@@ -77,8 +77,9 @@ Formula versions retain their recipe and method. Editing a version creates a dra
 | All saved records JSON | An archive of saved batch records only                                                  | Restore saved archive merges saved batches            |
 | CSV sheets             | Weights, version differences, preparation plans, observations, or coded reviewer sheets | Review in a spreadsheet; CSV is not a restore format  |
 
-Use a workspace backup to move all saved records together. Its filename uses the browser's local
-date. Individual JSON files let you exchange working copies. Printed records are for review.
+Use a workspace backup to move all saved records together. Its filename follows
+`soapbook-workspace-YYYY-MM-DD.json` using the browser's local date. Individual JSON files let you
+exchange working copies. Printed records are for review.
 
 ### Recover drafts from earlier recipe sets
 
@@ -116,8 +117,9 @@ Invalid files, unreadable storage, quota failures, and rejected conflicts leave 
 
 ## Format and storage details
 
-The Balanced Batches rename kept the storage keys and backup formats. Saved work remains available
-on the same site origin, and existing backups still import.
+The change from Balanced Batches to Soapbook kept the storage keys and backup formats. Saved work
+remains available on the same site origin. Existing workspace backups still import under their
+original filenames.
 
 The current workspace uses `kind: "cosmetics-research-workspace"`, `schemaVersion: 1`, and local-storage key `cosmetics-research-workspace-v1`. Limits are 100 formulas, 100 batches, and 100 comparisons; each formula allows 100 versions and 500 notes. Imports require the current formats. Older storage formats are not migrated.
 

@@ -583,32 +583,18 @@ i {
 .brand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   text-decoration: none;
   color: var(--sidebar-ink);
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  line-height: 1.5;
-}
-.brand b {
-  font-size: 1rem;
-  letter-spacing: 0.2em;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
 }
 .brand-mark {
-  border: 1px solid var(--sidebar-border);
+  display: block;
   width: 43px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.8rem;
-  letter-spacing: -0.06em;
-  font-family: Georgia, serif;
-  color: var(--feature-accent);
-}
-.brand-mark span {
-  font-family: Arial;
-  font-size: 1.3rem;
+  height: 43px;
+  flex-shrink: 0;
 }
 .sidebar-label {
   font-size: 0.75rem;
@@ -2032,11 +2018,6 @@ footer > span:last-child {
   }
   .brand {
     gap: 10px;
-    font-size: 0.75rem;
-  }
-  .brand-mark {
-    width: 35px;
-    height: 42px;
   }
   .sidebar-label {
     font-size: 0.75rem;
@@ -2147,18 +2128,6 @@ footer > span:last-child {
     width: 100%;
     padding: 17px 20px 0px;
     display: block;
-  }
-  .brand {
-    font-size: 0.75rem;
-    gap: 10px;
-  }
-  .brand-mark {
-    height: 32px;
-    width: 29px;
-    font-size: 1.4rem;
-  }
-  .brand b {
-    font-size: 0.85rem;
   }
   .sidebar > .sidebar-label {
     display: none;
@@ -2477,9 +2446,6 @@ footer > span:last-child {
   white-space: normal;
 }
 .sidebar-label {
-  font-size: 0.75rem;
-}
-.brand {
   font-size: 0.75rem;
 }
 .lab-layout,
@@ -3665,14 +3631,7 @@ footer > span:last-child {
   }
 }
 
-/* Shared logo, navigation icons, and supporting research notes. */
-.brand-mark {
-  display: block;
-  width: 43px;
-  height: 43px;
-  border: 0;
-  flex-shrink: 0;
-}
+/* Navigation icons and supporting research notes. */
 .nav-icon {
   width: 18px;
   height: 18px;

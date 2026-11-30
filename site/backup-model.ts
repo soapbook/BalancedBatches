@@ -3,7 +3,7 @@ import { localDate, mergeWorkspace } from "./library-model.ts";
 import { downloadName } from "./download-name.ts";
 
 export function workspaceBackupFilename() {
-  return downloadName("balanced-batches-workspace", [localDate()], "json");
+  return downloadName("soapbook-workspace", [localDate()], "json");
 }
 
 export function workspaceInventory(workspace: Workspace) {

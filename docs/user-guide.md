@@ -1,4 +1,4 @@
-# Using Balanced Batches
+# Using Soapbook
 
 For a guided first use, open the [First batch guide](first-batch.md). For your own batch, start with
 a recipe, adjust it by weight, and open a batch record to enter actual measurements. Save the

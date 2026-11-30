@@ -76,8 +76,8 @@ preference during a visit. A manual choice persists separately from workspace re
 document head applies the initial preference before styles load. [Theme code](../site/theme.ts)
 
 Use the shared color variables and component styles. Teal marks focus and selection. Use light
-colors and omit shadows in print. Keep the logo and favicon in the same asset. [Styles](../site/styles.css) ·
-[Logo](../site/mark.svg)
+colors and omit shadows in print. The same SVG notebook mark serves as the sidebar icon and favicon.
+Keep the Soapbook name as text in the home link. [Styles](../site/styles.css) · [Logo](../site/mark.svg)
 
 The First batch guide's original SVG sketches and percentage grid link recipe quantities to
 making steps. Match the ingredient legend and chart colors, and convey weights and percentages

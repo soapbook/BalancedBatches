@@ -1,8 +1,8 @@
-# Balanced Batches
+# Soapbook
 
-A browser workspace for small-batch cosmetic formulation and research. Compare deodorant, lotion,
-and balm recipes, adjust formulas by weight, plan fragrance oil and essential oil variations, and record what happened in
-each batch.
+A browser workspace for cosmetic formulas, batch records, and ingredient research. Compare
+deodorant, lotion, and balm recipes, scale formulas by weight, and plan fragrance oil or essential
+oil trials. Record actual weights and observations for each batch.
 
 ## Run locally
 
