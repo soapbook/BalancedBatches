@@ -245,7 +245,7 @@ export const glossary = [
     term: "Constituent",
     category: "Ingredients",
     definition:
-      "One substance within a mixture. Different essential oils can contribute the same constituent, so their contributions may need to be added together.",
+      "One substance within a mixture. Fragrance oils and essential oils can contribute the same constituent, so their contributions may need to be added together.",
     research: "#practice/production",
   },
   {

@@ -58,7 +58,7 @@ context, inspected scope, and open questions; preserve attribution when adapting
 reactions, and low-level sensory comparisons for these product families. Sources were checked
 November 30, 2026.
 
-The Scent studio reports a ratio within the essential-oil concentrate separately from its total
+The Scent studio reports a ratio within the fragrance blend separately from its total
 percentage of a finished batch. Its outputs are mass arithmetic, not an odor-intensity model, a
 preference prediction, or a safety limit. Users choose broad aroma-family labels, so the family
 summary reflects those labels rather than chemical analysis. Drop-count examples are kept distinct
@@ -79,9 +79,9 @@ skin-use formulas. The preference study cited in the page found person-specific 
 interactions in a small experiment; it does not identify universally liked essential-oil blends.
 IFRA instructions require finished-product category limits and consideration of restrictions on the
 natural complex substance and its constituents. A supplier certificate does not replace a finished
-product safety assessment. The planner intentionally does not generate an essential-oil loading
-recommendation; use current supplier documentation and the separate batch-record check for the exact
-material, lot, and product use. Physical compatibility is separate: an added fragrance may affect an
+product safety assessment. For exact materials, lots, and use categories, use current supplier
+documentation and the separate batch-record check. The fragrance worksheet offers low-level
+off-skin comparisons for one documented fragrance oil. An added fragrance may affect an
 emulsion, and a water-based spray needs a compatible dispersion system and its own preservation
 assessment. The arithmetic planner cannot assess product stability or preservation.
 

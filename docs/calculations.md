@@ -106,9 +106,12 @@ unrecorded. Unexpected heating mass increases and imperfect top-ups remain recor
 Production dates must be calendar-valid `YYYY-MM-DD` or blank. These checks apply to live feedback,
 saved/imported records, and exports.
 
-Essential oils replace carrier oil, leaving fixed recipe percentages unchanged. Whole-oil and
-shared-constituent checks use entered limits, composition data, and use categories; incomplete
-documentation remains unassessed. Preservative checks follow catalog identity and compare planned
+Added fragrance replaces the same mass of carrier oil, leaving fixed recipe percentages unchanged.
+Material and constituent checks use entered limits, composition data, and use categories. Candidate
+trial masses use the same finished-mass percentage calculation. Applying a positive comparison level
+requires a single named fragrance at 100% blend share, matching documentation for entered restrictions
+and enough carrier oil. The table checks the scale at the candidate mass and lets you apply one level
+before recording weights. Preservative checks follow catalog identity and compare planned
 and complete actual doses, pH, and documented addition conditions. Multiple active preservative
 entries remain unresolved. PE 9010 has dose guidance but unconfirmed pH/temperature windows.
 These checks do not establish preservation or a generic safe fragrance dose.

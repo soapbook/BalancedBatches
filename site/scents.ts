@@ -82,7 +82,7 @@ export function initScents({ csvDownload }: Pick<SharedViewOptions, "csvDownload
           <div class="panel-heading"><h2 id="scent-blend-title">Blend</h2><div class="button-row"><button class="text-button" id="scent-reset">Clear plan</button><button class="text-button" id="scent-undo" hidden>Undo clear</button></div></div>
           <p id="scent-action-status" class="sr-only" role="status"></p>
           <label class="field">Trial name (optional)<input id="scent-name" maxlength="120" placeholder="e.g. Lavender / cedarwood A"></label>
-          <p class="caption" id="scent-parts-help">Choose materials from the project or enter a custom name, then drag to adjust their shares. The other materials rebalance automatically.</p>
+          <p class="caption" id="scent-parts-help">Choose materials or enter the supplier and exact fragrance oil name under Custom material. The other shares rebalance when you move a slider.</p>
           <div id="scent-mix-overview" class="scent-mix-overview" role="group" aria-label="Blend overview" hidden></div><div id="scent-materials" class="scent-materials"></div>
           <div class="button-row scent-actions"><button class="button" id="scent-add">Add material</button><button class="button" id="scent-even" disabled>Even mix</button><span class="caption" id="scent-material-count"></span></div>
           <div class="scent-mix-feedback"><p class="caption" id="scent-mix-help"></p><button class="text-button" id="scent-mix-undo" hidden>Undo mix change</button><button class="text-button scent-mobile-action" id="scent-review">View batch weights ↓</button></div>
@@ -102,10 +102,10 @@ export function initScents({ csvDownload }: Pick<SharedViewOptions, "csvDownload
             <label class="field scent-category-field">Intended product use<select id="scent-category">${useCategories.map((category) => `<option value="${category.id}">${esc(category.name)}</option>`).join("")}</select></label></div>
           <p id="scent-error" class="error" role="status" hidden></p><p id="scent-result-status" class="caption" role="status"></p><div id="scent-result"></div>
           <div class="button-row"><button class="button primary" id="scent-download" disabled>Download breakdown CSV</button></div>
-          <p class="caption scent-result-boundary">Use a documented concentration for the exact materials and product. <a href="#production/fragrance">Check entered supplier limits</a> · <a href="#production/weighing">Check scale resolution</a>. Enter the plan separately in Batch records.</p>
+          <p class="caption scent-result-boundary">Use a documented concentration for the exact materials and product. Enter the plan separately in Batch records. <a href="#production/fragrance">Compare low fragrance levels and check limits</a> · <a href="#production/weighing">Check scale resolution</a>.</p>
         </section>
       </div>
-      <p class="caption scent-reference-link"><a href="#practice/scents">Scent formulation reference</a> · Proportions, comparisons, product compatibility, and material limits.</p>
+      <p class="caption scent-reference-link"><a href="#practice/scents">Fragrance oils, skin reactions, and scent formulation</a></p>
     </section>`;
   const rowsRoot = element("scent-materials");
   const renderOverview = initScentOverview(element("scent-mix-overview"), rowsRoot);

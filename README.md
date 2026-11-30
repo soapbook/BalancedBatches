@@ -1,7 +1,7 @@
 # Balanced Batches
 
 A browser workspace for small-batch cosmetic formulation and research. Compare deodorant, lotion,
-and balm recipes, adjust formulas by weight, plan essential-oil blends, and record what happened in
+and balm recipes, adjust formulas by weight, plan fragrance oil and essential oil variations, and record what happened in
 each batch.
 
 ## Run locally

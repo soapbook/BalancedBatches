@@ -161,36 +161,40 @@ export function fragranceFormula(
   replacement = base.replacement,
 ) {
   validateFormula(base);
-  number(total, "Essential-oil loading", 0, 100);
+  number(total, "Fragrance concentration", 0, 100);
   const items = base.items.map((i) => ({ ...i })),
     carrier = items.find((i) => i.id === replacement);
   if (!carrier) throw new Error("Select a replacement ingredient.");
   if (total === 0) return items.filter((i) => i.percent > 0);
-  if (!["carrier", "Oil", "Liquid oil", "oil"].includes(carrier.role))
+  if (!isFragranceCarrier(carrier))
     throw new Error("Select a carrier oil for fragrance replacement.");
   if (total > carrier.percent)
-    throw new Error("Essential oils exceed the available replacement ingredient.");
+    throw new Error("Fragrance exceeds the available replacement ingredient.");
   const active = components.filter((c) => c.share > 0);
   if (
     !active.length ||
     components.some((c) => !Number.isFinite(c.share) || c.share < 0 || c.share > 100) ||
     Math.abs(sum(active.map((c) => c.share)) - 100) > 1e-8
   )
-    throw new Error("Essential-oil blend shares must total 100%.");
+    throw new Error("Fragrance blend shares must total 100%.");
   carrier.percent -= total;
   for (const c of active) {
-    if (!c.name.trim()) throw new Error("Name every essential oil with a positive blend share.");
+    if (!c.name.trim())
+      throw new Error("Name every fragrance material with a positive blend share.");
     items.push({
       id: c.id,
       catalogId: null,
       name: c.name,
-      role: "Essential oil",
+      role: "Fragrance",
       phase: "Confirm addition stage in method",
       color: "#c96398",
       percent: (total * c.share) / 100,
     });
   }
   return items.filter((i) => i.percent > 0);
+}
+export function isFragranceCarrier(item: Pick<FormulaItem, "role">) {
+  return ["carrier", "Oil", "Liquid oil", "oil"].includes(item.role);
 }
 export function weighingRows<T extends Pick<FormulaItem, "percent">>(
   items: T[],
@@ -225,14 +229,14 @@ export function checkFragrance(
   constituents: Constituent[],
   category: string,
 ) {
-  number(total, "Essential-oil loading", 0, 100);
+  number(total, "Fragrance concentration", 0, 100);
   if (total === 0) return { oils: [], constituents: [], knownCeiling: null, complete: true };
   for (const c of components) {
     number(c.share, "Blend share", 0, 100);
-    if (c.limit !== null) number(c.limit, "Oil limit", 0, 100);
+    if (c.limit !== null) number(c.limit, "Fragrance material limit", 0, 100);
   }
   if (Math.abs(sum(components.map((c) => c.share)) - 100) > 1e-8)
-    throw new Error("Essential-oil blend shares must total 100%.");
+    throw new Error("Fragrance blend shares must total 100%.");
   for (const c of constituents) {
     if (c.limit !== null) number(c.limit, "Constituent limit", 0, 100);
     for (const o of components)
@@ -313,6 +317,66 @@ export function checkActualFragrance(
     share: total > 0 ? ((p[o.id] || 0) / total) * 100 : 0,
   }));
   return { ...checkFragrance(total, actual, constituents, category), total };
+}
+
+/** Planning levels for an off-skin comparison of one supplied fragrance oil. */
+export function fragranceTrials(record: BatchRecord, batch: number) {
+  const { formula, category, oils, constituents, settings } = record;
+  if (category !== (formula.category === "deodorant" ? "2" : "5A")) return null;
+  const carrier = formula.items.find((item) => item.id === record.replacement);
+  if (!carrier || !isFragranceCarrier(carrier) || carrier.percent === 0) return null;
+
+  const single = oils.find((oil) => oil.share === 100 && oil.name.trim());
+  const checks =
+    single && oils.every((oil) => oil === single || oil.share === 0)
+      ? checkFragrance(1, oils, constituents, category)
+      : null;
+  const ceiling = checks?.knownCeiling ?? null;
+  const unnamedRestriction = constituents.some(
+    (c) =>
+      !c.name.trim() &&
+      (c.limit !== null ||
+        c.docCategory ||
+        c.document.trim() ||
+        Object.values(c.fractions).some((v) => v !== null)),
+  );
+  const recordedWeights = Object.values(record.materials).some(
+    (material) => material.actual !== null,
+  );
+  const levels = category === "2" ? [0, 0.1, 0.25] : [0, 0.1, 0.25, 0.5];
+  return levels.map((percent) => {
+    let reason = "";
+    let scaleNote = "";
+    let grams = 0;
+    if (percent > 0) {
+      reason = !checks
+        ? "Enter one named fragrance at 100% blend share."
+        : unnamedRestriction
+          ? "Name the entered constituent."
+          : !checks.complete || ceiling === null
+            ? "Enter the maximum and matching category documents."
+            : percent > ceiling
+              ? "Exceeds an entered limit."
+              : percent > carrier.percent
+                ? "Exceeds the available carrier oil."
+                : "";
+      const [weight] = weighingRows(
+        [{ percent }],
+        batch,
+        settings.resolution,
+        settings.tolerance,
+        settings.minimumWeight,
+      );
+      grams = weight.target;
+      const warnings = [];
+      if (weight.flag) warnings.push("Check scale increment");
+      if (weight.minimumWeightFlag) warnings.push("Below entered scale minimum");
+      scaleNote = warnings.join(" · ");
+    }
+    const status =
+      reason || (percent === settings.eo ? "In plan" : recordedWeights ? "Use a fresh record" : "");
+    return { percent, grams, status, scaleNote, canApply: !status };
+  });
 }
 export function costEstimate(
   rows: { id: string; target: number }[],

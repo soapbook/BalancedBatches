@@ -48,6 +48,8 @@ import {
   validateRecord,
   planBatch,
   fragranceFormula,
+  isFragranceCarrier,
+  fragranceTrials,
   weighingRows,
   checkFragrance,
   checkActualFragrance,
@@ -374,7 +376,7 @@ export function initProduction({
         ["production-overview", "Overview"],
         ["production-recipe", "Batch plan"],
         ["production-weigh", "Weigh ingredients"],
-        ["production-fragrance", "Essential oils"],
+        ["production-fragrance", "Fragrance"],
         ["production-costs", "Costs"],
         ["production-process", "Making notes & fills"],
         ["production-files", "Files"],
@@ -386,15 +388,39 @@ export function initProduction({
       <div class="panel production-panel" id="production-plan" data-page-section><div class="panel-heading"><h2>Batch size and filling plan</h2><span class="badge">BATCH PLAN</span></div><div class="production-grid three">${field("units", "Planned containers", 1, 1000, 1)}${field("fill", "Product per container (g)", 0.1, 5000)}${field("extra", "Extra fill per container (g)", 0, 1000)}${field("retain", "Sample to keep (g)", 0, 10000)}${field("loss", "Expected loss when transferring (%)", 0, 90)}</div><div class="production-budget" id="production-budget" aria-live="polite"></div><p class="caption">Includes fills, kept samples, and expected losses. <a href="#practice/calculations">Calculation notes</a>.</p></div>
       <div class="panel production-panel" id="production-weigh" data-page-section><div class="panel-heading"><h2>Weigh ingredients</h2><label class="weighing-details-toggle"><input id="production-weighing-details" type="checkbox" ${weighingView.details ? "checked" : ""}>Show calculation details</label></div><details class="reference-notes weighing-scale-settings" id="production-scale-settings" ${weighingView.scale ? "open" : ""}><summary>Scale settings · <span id="production-scale-step"></span></summary><div class="production-grid two">${field("resolution", "Smallest scale display step (g)", 0.0001, 10)}${field("tolerance", "Rounding limit (%)", 0.01, 100)}${field("minimumWeight", "Documented minimum weight (g) · optional", 0.0001, 5000)}${note("scaleMinimumDocument")}</div><p id="production-scale-summary" class="caption"></p></details><div class="weighing-progress"><p id="production-weighing-progress" class="caption" role="status"></p><button class="button" id="production-next-weight">Next missing weight</button></div><div class="weighing-track" id="production-weighing-track" role="progressbar" aria-label="Ingredient weights entered" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span></span></div><div id="production-formulation-notes" class="note"></div><div id="production-weights"></div><div id="production-outside-weights"></div><div id="production-actual" aria-live="polite"></div><p class="caption">For flagged amounts, use a suitable scale or a larger batch. ${glossaryLink("rounding-bound", "About rounding")} · <a href="#practice/calculations">Weighing calculations</a>.</p></div>
       <div class="panel production-panel" id="production-material-window" data-page-section ${record.formula.category === "lotion" ? "" : "hidden"}><div class="panel-heading"><h2>Preservative checks</h2><span class="badge">DOSE / pH / TEMPERATURE</span></div><p class="caption">Check the exact preservative blend against supplier and recipe guidance. Matching ranges does not establish preservation. <a href="#practice/production">Testing notes</a>.</p><div class="production-grid three">${field("pHValue", "Measured pH", 0, 14)}${field("preservativeTemperature", "Preservative addition temperature (°C)", -20, 150)}${note("preservativeDocument")}</div><div id="production-material-check" aria-live="polite"></div></div>
-      <details class="panel production-details" id="production-fragrance" data-page-section><summary><span>Essential-oil variation</span><span class="caption">Concentrations and supplier limits</span></summary><div class="details-body"><p>Essential oils replace carrier oil. Record the exact oil and supplier limits for this use; keep substitutions in separate records. <a href="#scents/planner">Plan a blend in Scent studio</a> before entering its shares here.</p><div class="production-grid three">${field("eo", "Total essential oils (% of finished batch)", 0, 100)}<label class="field">Replaces carrier oil<select aria-label="Replaces carrier oil" id="production-replacement">${record.formula.items
-        .filter((i) => ["carrier", "Oil", "Liquid oil", "oil"].includes(i.role))
-        .map(
-          (i) =>
-            `<option value="${i.id}" ${i.id === record.replacement ? "selected" : ""}>${esc(i.name)}</option>`,
-        )
-        .join(
-          "",
-        )}</select></label><label class="field">Intended use${categorySelect(record.category, 'id="production-category" aria-label="Intended use"')}</label></div><div class="production-oils">${record.oils.map((o, n) => `<div class="production-oil"><h3>Oil ${n + 1}</h3><div class="production-grid two"><label class="field">Oil ${n + 1} identity<input data-oil="${n}" data-key="name" value="${esc(o.name)}" maxlength="2000"></label><label class="field">Oil ${n + 1} share of blend (%)<input data-oil="${n}" data-key="share" type="number" min="0" max="100" step="any" value="${o.share}"></label><label class="field">Oil ${n + 1} documented maximum in finished product (%)<input data-oil="${n}" data-key="limit" type="number" min="0" max="100" step="any" value="${o.limit ?? ""}"></label><label class="field">Oil ${n + 1} document use category${categorySelect(o.docCategory, `aria-label="Oil ${n + 1} document use category" data-oil="${n}" data-key="docCategory"`, true)}</label><label class="field full">Oil ${n + 1} document reference / amendment / revision<input data-oil="${n}" data-key="document" value="${esc(o.document)}" maxlength="2000"></label></div></div>`).join("")}</div><details class="production-constituents"><summary>Substances shared by the oils (optional)</summary><p class="caption">Use supplier analysis for these lots, or documented upper estimates. Blank means unknown; enter 0 only with evidence. ${glossaryLink("constituent", "About constituents")}. Other formula materials are excluded.</p>${record.constituents.map((c, n) => `<div class="production-oil"><div class="production-grid three"><label class="field">Constituent ${n + 1} name<input data-constituent="${n}" data-key="name" value="${esc(c.name)}" maxlength="2000"></label>${record.oils.map((o, k) => `<label class="field">Constituent ${n + 1} in oil ${k + 1} (% of oil)<input data-constituent="${n}" data-fraction="${o.id}" type="number" min="0" max="100" step="any" value="${c.fractions[o.id] ?? ""}"></label>`).join("")}<label class="field">Constituent ${n + 1} finished-product limit (%)<input data-constituent="${n}" data-key="limit" type="number" min="0" max="100" step="any" value="${c.limit ?? ""}"></label><label class="field">Constituent ${n + 1} document category${categorySelect(c.docCategory, `aria-label="Constituent ${n + 1} document category" data-constituent="${n}" data-key="docCategory"`, true)}</label><label class="field full">Constituent ${n + 1} document / analysis reference<input data-constituent="${n}" data-key="document" value="${esc(c.document)}" maxlength="2000"></label></div></div>`).join("")}</details><div id="production-fragrance-check" aria-live="polite"></div><p class="caption">Checks use the data entered here. Confirm current documents with your supplier. ${glossaryLink("ifra", "About IFRA categories")}.</p></div></details>
+      <details class="panel production-details" id="production-fragrance" data-page-section>
+        <summary><span>Fragrance variation</span><span class="caption">Concentrations and supplier limits</span></summary>
+        <div class="details-body">
+          <p>Fragrance oil or essential oil replaces an equal weight of carrier oil. Record the exact material and use category. <a href="#practice/scents">Fragrance and skin guidance</a> · <a href="#scents/planner">Plan a blend in Scent studio</a>.</p>
+          <div class="production-grid three">${field("eo", "Total added fragrance (% of finished batch)", 0, 100)}
+            <label class="field">Replaces carrier oil<select aria-label="Replaces carrier oil" id="production-replacement">${record.formula.items
+              .filter(isFragranceCarrier)
+              .map(
+                (i) =>
+                  `<option value="${i.id}" ${i.id === record.replacement ? "selected" : ""}>${esc(i.name)}</option>`,
+              )
+              .join("")}</select></label>
+            <label class="field">Intended use${categorySelect(record.category, 'id="production-category" aria-label="Intended use"')}</label>
+          </div>
+          <div class="production-oils">${record.oils
+            .map(
+              (o, n) => `<div class="production-oil"><h3>Fragrance material ${n + 1}</h3>
+            <div class="production-grid two">
+              <label class="field">Material ${n + 1} identity<input data-oil="${n}" data-key="name" value="${esc(o.name)}" maxlength="2000"></label>
+              <label class="field">Material ${n + 1} share of blend (%)<input data-oil="${n}" data-key="share" type="number" min="0" max="100" step="any" value="${o.share}"></label>
+              <label class="field">Material ${n + 1} documented maximum in finished product (%)<input data-oil="${n}" data-key="limit" type="number" min="0" max="100" step="any" value="${o.limit ?? ""}"></label>
+              <label class="field">Material ${n + 1} document use category${categorySelect(o.docCategory, `aria-label="Material ${n + 1} document use category" data-oil="${n}" data-key="docCategory"`, true)}</label>
+              <label class="field full">Material ${n + 1} document reference / amendment / revision<input data-oil="${n}" data-key="document" value="${esc(o.document)}" maxlength="2000"></label></div></div>`,
+            )
+            .join("")}</div>
+          <details class="production-constituents"><summary>Restricted constituents (when applicable)</summary>
+            <p class="caption">Use supplier analysis for these lots, or documented upper estimates. Blank means unknown; enter 0 only with evidence. ${glossaryLink("constituent", "About constituents")}. These rows cover the entered fragrance materials.</p>
+            ${record.constituents.map((c, n) => `<div class="production-oil"><div class="production-grid three"><label class="field">Constituent ${n + 1} name<input data-constituent="${n}" data-key="name" value="${esc(c.name)}" maxlength="2000"></label>${record.oils.map((o, k) => `<label class="field">Constituent ${n + 1} in material ${k + 1} (% of supplied material)<input data-constituent="${n}" data-fraction="${o.id}" type="number" min="0" max="100" step="any" value="${c.fractions[o.id] ?? ""}"></label>`).join("")}<label class="field">Constituent ${n + 1} finished-product limit (%)<input data-constituent="${n}" data-key="limit" type="number" min="0" max="100" step="any" value="${c.limit ?? ""}"></label><label class="field">Constituent ${n + 1} document category${categorySelect(c.docCategory, `aria-label="Constituent ${n + 1} document category" data-constituent="${n}" data-key="docCategory"`, true)}</label><label class="field full">Constituent ${n + 1} document / analysis reference<input data-constituent="${n}" data-key="document" value="${esc(c.document)}" maxlength="2000"></label></div></div>`).join("")}</details>
+          <div id="production-fragrance-trials"></div>
+          <div id="production-fragrance-check" aria-live="polite"></div>
+          <p class="caption">Check the exact blend and other formula ingredients for contributions to restricted constituents. Individual limits for the materials alone can miss shared restrictions. ${glossaryLink("ifra", "About IFRA categories")}.</p>
+        </div>
+      </details>
       <details class="panel production-details" id="production-costs" data-page-section><summary><span>Cost worksheet</span><span class="caption">USD · planned ingredients, packaging, and labor</span></summary><div class="details-body"><p class="caption">Enter ingredient prices per kilogram, including delivery. Blank means unknown; 0 means free or excluded.</p><div id="production-ingredient-costs"></div><div id="production-purchase-helper"></div><div class="production-grid four">${field("packaging", "Packaging cost per container ($)", 0, 1e9)}${field("minutes", "Hands-on labor (minutes)", 0, 1e9)}${field("hourly", "Labor rate ($ / hour)", 0, 1e9)}${field("overhead", "Other batch costs ($)", 0, 1e9)}</div><div id="production-cost-result" aria-live="polite"></div><p class="caption">Add testing, rejects, and selling fees under Other batch costs. The total is divided by planned containers.</p></div></details>
       <details class="panel production-details" id="production-process" data-page-section><summary><span>Process notes</span><span class="caption">Equipment, temperatures, and observations</span></summary><div class="details-body"><div class="production-grid two">${["methodVersion", "equipment", "cleaning", "mixing", "temperatures", "cooling", "pH", "pHMethod", "packagingLot", "retainedSample", "oilStorage", "policy", "assessment", "observations", "comparisonProtocol"].map((k) => note(k, true)).join("")}</div>${additionalNotes()}<p class="caption">Record changes to the method. For evaporated water, weigh the same container before and after heating, with no additions between readings.</p><div class="production-grid four">${["waterBefore", "waterAfter", "waterAdded", "bulkYield"].map((k) => note(k)).join("")}</div><div id="production-process-result" aria-live="polite"></div><p class="caption"><a href="#practice/production">Production and testing research</a>.</p></div></details>
       <details class="panel production-details" id="production-fills" data-page-section><summary><span>Measured container fills</span><span class="caption">Empty and filled container weights</span></summary><div class="details-body"><p class="caption">Enter empty and filled weights; amounts below your target are flagged. ${glossaryLink("tare", "About net weight")}.</p><div id="production-fill-rows"></div><div class="button-row"><button class="button" id="production-add-fill">Add container reading</button><button class="button" id="production-undo-fill" hidden>Undo last removal</button></div><div id="production-fill-result" aria-live="polite"></div></div></details>
@@ -528,6 +554,17 @@ export function initProduction({
       update();
       calculate();
     });
+    $("production-fragrance-trials").addEventListener("click", (event) => {
+      const button =
+        event.target instanceof Element
+          ? event.target.closest<HTMLButtonElement>("button[data-fragrance-trial]")
+          : null;
+      if (!button || button.disabled) return;
+      const input = $<HTMLInputElement>("production-eo");
+      input.value = required(button.dataset.fragranceTrial);
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.focus();
+    });
     $("production-reference").addEventListener("change", (e) => {
       const f = refs.find((f) => f.key === (e.currentTarget as HTMLInputElement).value);
       if (f) {
@@ -594,7 +631,7 @@ export function initProduction({
         };
         if (record.settings.eo > 0) {
           notify(
-            "Use a fragrance-free base for repeated ingredient comparisons; essential-oil variations remain in the batch record.",
+            "Use a fragrance-free base for repeated ingredient comparisons; fragrance variations remain in the batch record.",
           );
           return;
         }
@@ -875,6 +912,7 @@ export function initProduction({
             costResult();
             materialWindowResult();
             fragranceResult();
+            renderFragranceTrials();
           });
         });
       $("view-production")
@@ -925,14 +963,44 @@ export function initProduction({
       $("production-ingredient-costs").innerHTML =
         '<p class="caption">Correct the formula or planning inputs to calculate ingredient costs.</p>';
     }
+    renderFragranceTrials();
     weighingStatus();
     purchaseHelper?.refresh();
     fillResult();
     for (const id of ["save", "export-json", "export-csv", "print", "experiment"])
       $<HTMLInputElement>("production-" + id).disabled = !valid || (id === "save" && saving);
   }
+  function renderFragranceTrials() {
+    const target = $("production-fragrance-trials");
+    try {
+      const { batch } = planBatch(record.settings);
+      const rows = fragranceTrials(record, batch);
+      target.innerHTML = rows
+        ? `<h3>Compare low fragrance levels</h3>
+          <p>Make a separate control with no added scent. To plan a scented sample, enter one documented fragrance oil at 100% blend share. Compare equal amounts off skin at the same age. Review any scale warning before weighing and leave room below the documented maximum for weighing variation. These levels are for comparing scent strength. Skin tolerance depends on the person and the finished product. <a href="#practice/scents">Read the evidence</a>.</p>
+          <div class="production-table-scroll" tabindex="0" role="region" aria-label="Fragrance comparison levels">
+            <table><caption>Fragrance targets for ${summaryNumber(batch)} g of starting batch</caption>
+              <thead><tr><th scope="col">Fragrance by weight</th><th scope="col">Grams</th><th scope="col">Use in this batch plan</th></tr></thead>
+              <tbody>${rows
+                .map(
+                  (
+                    row,
+                  ) => `<tr><th scope="row">${row.percent === 0 ? "0% · control" : row.percent + "%"}</th>
+                <td>${summaryNumber(row.grams)}</td><td>
+                  ${row.canApply ? `<button type="button" class="button" data-fragrance-trial="${row.percent}">Use ${row.percent}%</button>` : esc(row.status)}
+                  ${row.scaleNote ? `<div class="caption">${esc(row.scaleNote)}</div>` : ""}
+                </td></tr>`,
+                )
+                .join("")}</tbody>
+            </table>
+          </div>`
+        : "";
+    } catch (error) {
+      target.innerHTML = `<p class="caption">Fragrance comparison levels are unavailable. ${esc(errorMessage(error))}</p>`;
+    }
+  }
   function fragranceTable(result: ReturnType<typeof checkFragrance>) {
-    return `<div class="production-table-scroll"><table><thead><tr><th>Oil / entered constituent</th><th>Concentration (%)</th><th>Entered limit (%)</th><th>Document check</th></tr></thead><tbody>${[...result.oils, ...result.constituents].map((r) => `<tr><td>${esc(r.name)}</td><td>${r.percent === null ? "Unknown" : fmt(r.percent, 5)}</td><td>${r.limit === null ? "Not entered" : fmt(r.limit, 5)}</td><td class="${r.over ? "error" : ""}">${r.assessed ? (r.over ? "Exceeds entered limit" : "Within entered limit") : r.reason || (!r.known ? "Composition missing" : "Document / category incomplete")}</td></tr>`).join("")}</tbody></table></div>`;
+    return `<div class="production-table-scroll"><table><thead><tr><th>Fragrance material / entered constituent</th><th>Concentration (%)</th><th>Entered limit (%)</th><th>Document check</th></tr></thead><tbody>${[...result.oils, ...result.constituents].map((r) => `<tr><td>${esc(r.name)}</td><td>${r.percent === null ? "Unknown" : fmt(r.percent, 5)}</td><td>${r.limit === null ? "Not entered" : fmt(r.limit, 5)}</td><td class="${r.over ? "error" : ""}">${r.assessed ? (r.over ? "Exceeds entered limit" : "Within entered limit") : r.reason || (!r.known ? "Composition missing" : "Document / category incomplete")}</td></tr>`).join("")}</tbody></table></div>`;
   }
   function fragranceResult() {
     if (!valid) return;
@@ -950,22 +1018,22 @@ export function initProduction({
           record.constituents,
           record.category,
         );
-      let html = "<h3>Planned essential-oil additions</h3>";
+      let html = "<h3>Planned fragrance additions</h3>";
       html +=
         record.settings.eo === 0
-          ? '<p class="caption">No essential oils added to the plan.</p>'
+          ? '<p class="caption">No fragrance added to the plan.</p>'
           : fragranceTable(result) +
-            `<p class="caption">${result.knownCeiling === null ? "Enter supplier limits to calculate a maximum for this blend." : `Maximum under entered limits: ${fmt(result.knownCeiling, 5)}% total essential oils with the planned blend shares.`} ${result.complete ? "All entered document categories match." : "Some rows need limits or matching documents."}</p>`;
+            `<p class="caption">${result.knownCeiling === null ? "Enter supplier limits to calculate a maximum for this blend." : `Ceiling from entered limits: ${fmt(result.knownCeiling, 5)}% total fragrance at the planned blend shares.`} ${result.complete ? "The entered rows have matching documents." : "Some rows need limits or matching documents."}</p>`;
       html += "<h3>Actual weighed-input additions</h3>";
       html += !actual
         ? '<p class="caption">Enter all ingredient weights to calculate actual concentrations.</p>'
         : actual.total === 0
-          ? '<p class="caption">No essential-oil mass recorded.</p>'
-          : `<p class="caption">Total entered oils: ${fmt(actual.total, 5)}% of all weighed inputs. Actual blend shares are recalculated from the recorded oil masses.</p>` +
+          ? '<p class="caption">No fragrance mass recorded.</p>'
+          : `<p class="caption">Total entered fragrance: ${fmt(actual.total, 5)}% of all weighed inputs. Actual blend shares are recalculated from the recorded fragrance masses.</p>` +
             fragranceTable(actual);
       $("production-fragrance-check").innerHTML =
         html +
-        '<p class="caption">Actual concentrations use weighed inputs before evaporation and transfer losses. Supplier-limit checks cover only the entered oils and constituents.</p>';
+        '<p class="caption">Actual concentrations use weighed inputs before evaporation and transfer losses. Supplier-limit checks cover only the entered fragrance materials and constituents.</p>';
     } catch (e) {
       $("production-fragrance-check").innerHTML = `<p class="error">${esc(errorMessage(e))}</p>`;
     }

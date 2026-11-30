@@ -41,7 +41,7 @@ export const settingLabels: Record<keyof BatchSettings, string> = {
   minimumWeight: "Entered minimum net weight (g)",
   pHValue: "Recorded pH",
   preservativeTemperature: "Preservative addition temperature (°C)",
-  eo: "Total essential oils (% finished product)",
+  eo: "Total added fragrance (% finished product)",
   packaging: "Packaging cost per container (USD)",
   minutes: "Hands-on labor (minutes)",
   hourly: "Labor rate (USD / hour)",
@@ -63,7 +63,7 @@ export const noteLabels: Record<string, string> = {
   packagingLot: "Container / closure supplier and lot",
   retainedSample: "Retained sample ID and storage conditions",
   ...processMassLabels,
-  oilStorage: "Essential-oil opening dates and storage / retest instructions",
+  oilStorage: "Fragrance material opening dates and storage / retest instructions",
   policy: "Ingredient-policy decisions and supplier evidence",
   assessment: "Stability, preservation, packaging, and safety-evidence references",
   observations: "Deviations, observations, and follow-up actions",
@@ -122,7 +122,12 @@ export function batchExportRows(
     ["Known cost / subtotal per planned container (USD)", cost.perUnit],
   ];
   const checkRows = [
-    ["Entered oil / constituent check", "Finished-product %", "Entered limit %", "Outcome"],
+    [
+      "Entered fragrance material / constituent check",
+      "Finished-product %",
+      "Entered limit %",
+      "Outcome",
+    ],
     ...[...checks.oils, ...checks.constituents].map((c) => [
       c.name,
       c.percent ?? "Unknown",
@@ -130,7 +135,7 @@ export function batchExportRows(
       c.assessed ? (c.over ? "Exceeds entered limit" : "Within entered limit") : "Unassessed",
     ]),
     [
-      "Most restrictive entered arithmetic ceiling (% total EO)",
+      "Most restrictive entered arithmetic ceiling (% total fragrance)",
       checks.knownCeiling ?? "Not calculated",
     ],
     [
@@ -154,12 +159,12 @@ export function batchExportRows(
   );
   const actualRows = [
     [
-      "Actual weighed-input EO checks",
+      "Actual weighed-input fragrance checks",
       composition.complete
         ? "Complete weighed inputs before processing losses"
         : "Unresolved: incomplete or outside-plan weights",
     ],
-    ["Actual total entered oils (%)", actual?.total ?? "Unresolved"],
+    ["Actual total entered fragrance (%)", actual?.total ?? "Unresolved"],
     ...(actual
       ? [...actual.oils, ...actual.constituents].map((c) => [
           c.name,
@@ -195,7 +200,7 @@ export function batchExportRows(
     ["Source", source(record.formula.source)?.url || record.formula.source],
     ["Reference method", record.formula.method],
     ["Intended use", useCategories.find((c) => c.id === record.category)?.name],
-    ["EO replacement", record.replacement],
+    ["Fragrance replacement ingredient", record.replacement],
     ["Setting", "Value"],
     ...Object.entries(settingLabels).map(([key, label]) => [
       label,
@@ -265,7 +270,7 @@ export function batchExportRows(
       m.price ?? "",
     ]),
     [
-      "Oil identity",
+      "Fragrance material identity",
       "Blend share %",
       "Finished-product limit %",
       "Document category",
@@ -274,9 +279,9 @@ export function batchExportRows(
     ...record.oils.map((o) => [o.name, o.share, o.limit ?? "", o.docCategory, o.document]),
     [
       "Constituent",
-      "% in oil 1",
-      "% in oil 2",
-      "% in oil 3",
+      "% in fragrance material 1",
+      "% in fragrance material 2",
+      "% in fragrance material 3",
       "Finished-product limit %",
       "Document category",
       "Document reference",

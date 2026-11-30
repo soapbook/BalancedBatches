@@ -211,7 +211,7 @@ export const practiceFindings = [
   },
   {
     tag: "HUMAN STUDY / ABSTRACT",
-    title: "Oxidation matters for essential-oil handling.",
+    title: "Oxidation matters for fragrance storage.",
     text: "A study of 821 referred patients found positive patch tests to limonene and linalool hydroperoxides in 9.4% and 11.7%, respectively. These oxidation products are relevant fragrance sensitizers.",
     limit:
       "This was a selected clinical population, not a consumer-incidence study. Record supplier lot, opening date, storage instructions, and discard/retest guidance; no shelf-life prediction is made here.",
@@ -219,8 +219,8 @@ export const practiceFindings = [
   },
   {
     tag: "FRAGRANCE LIMITS / ARITHMETIC",
-    title: "Check both whole oils and shared constituents.",
-    text: "IFRA restrictions concern concentrations in the finished consumer product. Essential oils can also contribute restricted constituents. The workspace sums entered contributions across oils and identifies category or documentation gaps.",
+    title: "Check fragrance materials and shared constituents.",
+    text: "IFRA restrictions concern concentrations in the finished consumer product. Fragrance oils and essential oils can contribute the same restricted constituents. The workspace sums the entered contributions and identifies category or documentation gaps.",
     limit:
       "No generic safe dilution is supplied. Phototoxicity, sensitization, specifications, other sources of a constituent, and regional rules may require additional assessment. Raw-material declarations differ from fragrance-mixture certificates.",
     refs: ["ifra-use", "ifra-categories", "ifra-52-status"],

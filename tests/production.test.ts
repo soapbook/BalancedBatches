@@ -10,6 +10,7 @@ import {
   validateRecord,
   planBatch,
   fragranceFormula,
+  fragranceTrials,
   weighingRows,
   checkFragrance,
   costEstimate,
@@ -115,7 +116,7 @@ test("Reference formulas are complete and batch plans conserve packed, retained,
   ])
     assert.throws(() => planBatch(settings));
 });
-test("EO variation replaces carrier mass and preserves fixed lotion additions", () => {
+test("Fragrance variation replaces carrier mass and preserves fixed lotion additions", () => {
   for (const f of refs) {
     const rows = fragranceFormula(f, 0.5, oils);
     close(total(rows), 100);
@@ -133,6 +134,62 @@ test("EO variation replaces carrier mass and preserves fixed lotion additions", 
   assert.throws(() => fragranceFormula(f, 11, oils));
   assert.throws(() => fragranceFormula(f, 1, [{ ...oils[0], share: 70 }, oils[1], oils[2]]));
   assert.throws(() => fragranceFormula(f, 1, [{ ...oils[0], name: "" }, oils[1], oils[2]]));
+});
+test("Low fragrance trials use the batch mass and require matching entered restrictions", () => {
+  const record = newRecord(required(refs.find((f) => f.category === "lotion")));
+  const [fragrance, unused] = record.oils;
+  record.settings.minimumWeight = 0.05;
+  const trials = () => required(fragranceTrials(record, 30));
+  assert.deepEqual(
+    trials().map((row) => row.percent),
+    [0, 0.1, 0.25, 0.5],
+  );
+  assert.ok(trials().every((row) => !row.canApply));
+  Object.assign(fragrance, {
+    name: "Synthetic test fragrance",
+    limit: 0.25,
+    docCategory: "2",
+    document: "Fictional statement",
+  });
+  assert.ok(trials().every((row) => !row.canApply));
+  fragrance.docCategory = "5A";
+  assert.deepEqual(
+    trials().map((row) => row.canApply),
+    [false, true, true, false],
+  );
+  close(trials()[2].grams, 0.075);
+  assert.match(trials()[1].scaleNote, /Below entered scale minimum/);
+
+  record.constituents[0] = {
+    name: "Test constituent",
+    limit: 0.1,
+    docCategory: "5A",
+    document: "Fictional analysis",
+    fractions: { eo1: 50, eo2: null, eo3: null },
+  };
+  assert.deepEqual(
+    trials().map((row) => row.canApply),
+    [false, true, false, false],
+  );
+  fragrance.limit = 0;
+  assert.ok(trials().every((row) => !row.canApply));
+  fragrance.limit = 0.25;
+  fragrance.share = 50;
+  unused.share = 50;
+  assert.ok(trials().every((row) => !row.canApply));
+  fragrance.share = 100;
+  unused.share = 0;
+  record.settings.eo = 0.1;
+  assert.equal(trials()[0].canApply, true);
+  record.materials.oil = { lot: "", actual: 0, price: null };
+  assert.ok(trials().every((row) => !row.canApply));
+  record.category = "5B";
+  assert.equal(fragranceTrials(record, 30), null);
+  const deodorant = newRecord(required(refs.find((f) => f.category === "deodorant")));
+  assert.deepEqual(
+    required(fragranceTrials(deodorant, 30)).map((row) => row.percent),
+    [0, 0.1, 0.25],
+  );
 });
 test("Fragrance plans retain every positive trace ingredient", () => {
   const formula = structuredClone(required(refs.find((f) => f.category === "lotion")));

@@ -122,8 +122,8 @@ CSV is not a restore format. Scent trials are separate from workspace backups.
 
 Use **Research & practice → Scent formulation** for background on proportions, comparisons,
 compatibility, and material limits. Scent studio does not predict intensity or choose a safe dose.
-Check supplier documents for the exact materials and intended product use; use Batch records’
-Essential oils screen for entered-limit checks. Enter the plan separately there when preparing a batch.
+Check supplier documents for the exact materials and intended product use. Enter the plan separately
+in Batch records → Fragrance to check the entered limits and calculate the weighing sheet.
 
 ### Find ingredient notes and sources
 
@@ -184,7 +184,7 @@ or unsaved drafts, then choose **Open record**. The search stays in place when y
 Open record starts with an **Overview** of planned and weighed quantities, recovered product,
 container fills, and observations. Its links open the relevant worksheet. Use the screen links
 (or the mobile Screen selector) for Batch plan, Weigh ingredients, Making notes & fills, Costs,
-Essential oils, or Files.
+Fragrance, or Files.
 
 Each record screen has a batch-specific address. Reloading a saved record returns to that batch;
 the address opens data stored in this browser, so use JSON backups to move records elsewhere.
@@ -192,8 +192,18 @@ Unsaved drafts also survive refresh in their original tab; save a record to open
 
 In **Batch plan**, enter the container count, target fill, kept samples, and expected transfer loss.
 Check the weighing sheet against your scale. Record actual weights, supplier lots, process
-conditions, recovered bulk, and container tare and gross weights. Add costs or essential-oil
-supplier restrictions when relevant.
+conditions, recovered bulk, and container tare and gross weights. Add costs or fragrance supplier
+restrictions when relevant.
+
+In **Fragrance**, choose the intended use and carrier oil to replace. For one fragrance oil,
+enter its exact supplier identity at 100% blend share, with the other shares at zero. Enter its
+finished-product maximum, the category on the supplier document, and the document reference.
+The low-level table shows a control and candidate masses for body and oil-based underarm formulas.
+Use an available level to update this plan before recording weights. Use a fresh record for each
+comparison sample. A scale warning means you should review the weighing settings and sample mass.
+Compare equal amounts off skin. For a blend, enter its materials and any documented constituent
+contributions. Ask the supplier to assess the exact blend when its composition is unavailable.
+[Fragrance oils in leave-on cosmetics](research/fragrance-oils.md)
 
 In **Weigh ingredients**, open **Scale settings** to set your scale's display step, rounding limit,
 and any documented minimum weight. The compact sheet keeps the scale target beside the actual
