@@ -192,7 +192,7 @@ export function batchExportRows(
     ...preservative.rows.map((r) => [r.name, r.value ?? "", r.unit, r.status]),
   ];
   return [
-    ["Soapbook batch record", "Schema version 1"],
+    ["Balanced Batches batch record", "Schema version 1"],
     ["Reference", record.formula.name],
     ["Library formula ID", record.formula.libraryRef?.formulaId ?? ""],
     ["Library version ID", record.formula.libraryRef?.versionId ?? ""],

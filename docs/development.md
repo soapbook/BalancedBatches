@@ -80,9 +80,8 @@ their work before the move. [Move to a new site address](data-and-backups.md#mov
 
 ## Export source for a new public repository
 
-Soapbook, previously Balanced Batches, moved to
-[Soapbook/BalancedBatches](https://github.com/soapbook/BalancedBatches) using a reviewed source export.
-The earlier private development repository retains the original
+Balanced Batches moved to [Soapbook/BalancedBatches](https://github.com/soapbook/BalancedBatches)
+using a reviewed source export. The earlier private development repository retains the original
 August 31 research report and third-party formulations removed during release preparation. Keep
 that history private.
 

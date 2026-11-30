@@ -152,7 +152,7 @@ function view() {
   const screenName = destination.querySelector<HTMLElement>(
     '.page-screens [aria-current="page"]',
   )?.textContent;
-  document.title = `${screenName ? screenName + " · " : ""}${{ home: "Workspace", start: "First batch guide", compare: "Deodorant recipes", lab: "Deodorant calculator", lotions: "Lotion recipes", balms: "Balms and body butters", scents: "Scent studio", ingredients: "Ingredients & working formulas", library: "Formula library", production: "Batch records", experiments: "Batch comparisons", practice: "Research & practice", glossary: "Glossary", audit: "Deodorant findings", sources: "Sources" }[current]} · Soapbook`;
+  document.title = `${screenName ? screenName + " · " : ""}${{ home: "Workspace", start: "First batch guide", compare: "Deodorant recipes", lab: "Deodorant calculator", lotions: "Lotion recipes", balms: "Balms and body butters", scents: "Scent studio", ingredients: "Ingredients & working formulas", library: "Formula library", production: "Batch records", experiments: "Batch comparisons", practice: "Research & practice", glossary: "Glossary", audit: "Deodorant findings", sources: "Sources" }[current]} · Balanced Batches`;
   return destination;
 }
 function focusResearchDetail() {

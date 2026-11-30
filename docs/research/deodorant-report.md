@@ -166,4 +166,4 @@ library with inspected scopes and limitations. The principal references for the 
 
 The report describes source recipes and observations, not validated instructions for personal use or
 commercial manufacture. For additional ingredient, cosmetic, and production evidence, open
-Research & practice and Sources in Soapbook.
+Research & practice and Sources in Balanced Batches.
