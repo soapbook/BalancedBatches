@@ -54,6 +54,10 @@ context, inspected scope, and open questions; preserve attribution when adapting
 
 ## Scent studio
 
+[Fragrance oils in leave-on cosmetics](fragrance-oils.md) covers supplier documentation, skin
+reactions, and low-level sensory comparisons for these product families. Sources were checked
+November 30, 2026.
+
 The Scent studio reports a ratio within the essential-oil concentrate separately from its total
 percentage of a finished batch. Its outputs are mass arithmetic, not an odor-intensity model, a
 preference prediction, or a safety limit. Users choose broad aroma-family labels, so the family

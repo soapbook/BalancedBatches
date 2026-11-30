@@ -47,9 +47,9 @@ export const productionSources: ResearchSource[] = [
     title: "Dittmar & Schuttelaar · oxidized fragrance terpenes",
     subtitle: "Contact Dermatitis 2019 · DOI 10.1111/cod.13137",
     type: "Human patch-test study",
-    url: "https://pubmed.ncbi.nlm.nih.gov/30378131/",
+    url: "https://pure.rug.nl/ws/portalfiles/portal/78600809/Dittmar_et_al_2019_Contact_Dermatitis.pdf",
     limit:
-      "Abstract inspected: 821 referred patients. Patch-test sensitization frequencies do not estimate risk in the general population or identify a safe essential-oil dose. Full-text access was blocked.",
+      "Methods and results inspected: 821 patients referred with suspected allergic contact dermatitis. Positive reactions to the limonene and linalool hydroperoxide test preparations occurred in 9.4% and 11.7% respectively. These figures are specific to this referral group and test preparations.",
   },
   {
     id: "fda-allergens",

@@ -2,6 +2,69 @@ import type { ResearchSource } from "./types.ts";
 
 export const scentSources: ResearchSource[] = [
   {
+    id: "fo-ray-of-sunshine",
+    title: "Bramble Berry · Ray of Sunshine fragrance oil",
+    subtitle: "SKU V001351 · 51st Amendment statement · assessed July 3, 2024",
+    type: "Supplier documentation",
+    url: "https://www.brambleberry.com/on/demandware.static/-/Sites-brambleberry-master-catalog/default/dwea3a4917/specs/ifra_eu_prop65/ifra51_eu_prop65_V001351_RAY_OF_SUNSHINE_FRAGRANCE_OIL.pdf",
+    limit:
+      "The first page lists category-specific maxima for this supplier’s mixture. The separate allergen statement has an earlier assessment date and is not a complete composition. Neither section measures scent strength or tolerance.",
+  },
+  {
+    id: "fo-sandalwood-mint",
+    title: "Bramble Berry · Sandalwood Mint fragrance oil",
+    subtitle: "SKU V002038 · 51st Amendment statement · assessed January 22, 2026",
+    type: "Supplier documentation",
+    url: "https://www.brambleberry.com/on/demandware.static/-/Sites-brambleberry-master-catalog/default/dw4ea53850/specs/ifra_eu_prop65/ifra51_eu_prop65_V002038_SANDALWOOD_MINT_FRAGRANCE_OIL.pdf",
+    limit:
+      "The usage statement lists category-specific maxima for this supplier’s mixture. The name describes a scent and does not identify sandalwood or mint essential oil. Check the document for the material you actually buy.",
+  },
+  {
+    id: "fo-body-cream",
+    title: "Bramble Berry · Relaxing Body Cream",
+    subtitle: "Supplier recipe · Wild Heather and Thyme fragrance oil",
+    type: "Supplier recipe",
+    url: "https://www.brambleberry.com/projects/body-care/lotions-and-butters/relaxing-body-cream-project/PS000374.html",
+    limit:
+      "The supplier lists 1% fragrance oil in the cool-down phase of its own cream. This is a formula example, without a controlled scent-intensity or tolerance study.",
+  },
+  {
+    id: "fo-supplier-dosing",
+    title: "Bramble Berry · fragrance calculator guide",
+    subtitle: "Supplier scent-strength guidance for different bases",
+    type: "Supplier guidance",
+    url: "https://www.brambleberry.com/bath-and-body/using-fragrance-calculator.html",
+    limit:
+      "Its general medium-strength lotion example is 0.2 weight oz per lb (1.25% by mass). That usage example is not a dermal limit or a recommendation for every fragrance or any underarm formula.",
+  },
+  {
+    id: "scent-axillary-reactions",
+    title: "Johansen et al. · reactions to scented deodorants",
+    subtitle: "Contact Dermatitis 1998 · PMID 9817220",
+    type: "Human provocation study",
+    url: "https://pubmed.ncbi.nlm.nih.gov/9817220/",
+    limit:
+      "Abstract inspected. Fourteen fragrance-mix-sensitive eczema patients used deodorants previously associated with their rash. The selected group and products cannot establish population risk, a tolerable dose, or results for these recipes.",
+  },
+  {
+    id: "scent-eczema-care",
+    title: "AAD · atopic dermatitis skin care",
+    subtitle: "Fragrance-free moisturizers for eczema-prone skin",
+    type: "Clinical guidance",
+    url: "https://www.aad.org/public/diseases/eczema/types/atopic-dermatitis/atopic-dermatitis-coping",
+    limit:
+      "Care guidance for people with atopic dermatitis, with no testing of the project formulas.",
+  },
+  {
+    id: "scent-phototoxicity",
+    title: "IFRA · expressed bergamot and phototoxicity",
+    subtitle: "Standards library · expressed bergamot oil entry",
+    type: "Industry standard",
+    url: "https://ifrafragrance.org/standards-library?query=bergamot",
+    limit:
+      "The expressed oil has a phototoxicity restriction. Its identity, extraction method and furocoumarin content matter. Confirm the supplied grade and any other phototoxic materials in the formula.",
+  },
+  {
     id: "scent-emulsions",
     title: "AOCS · emulsions: making oil and water mix",
     subtitle: "Emulsifier function and why a temporary mix may separate",
