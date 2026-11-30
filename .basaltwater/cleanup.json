@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "instructions": "Keep review captures and logs in private storage outside the checkout. Preserve source and curated research and review history.",
+  "preserve": ["docs/research", "docs/reviews"],
+  "rules": [
+    {
+      "name": "build-output",
+      "paths": ["dist"],
+      "strategy": "generated",
+      "instructions": "Recreate this output with npm run build. Stop any jobs or local preview using dist before cleanup."
+    }
+  ]
+}

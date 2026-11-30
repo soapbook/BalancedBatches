@@ -1,0 +1,10 @@
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "iconPath": "site/mark.svg",
+  "scripts": [
+    { "name": "Install dependencies", "command": "npm ci" },
+    { "name": "Start development server", "command": "npm run dev" },
+    { "name": "Run checks", "command": "npm run check" },
+    { "name": "Build static site", "command": "npm run build" }
+  ]
+}

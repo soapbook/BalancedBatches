@@ -6,14 +6,8 @@ oil trials. Record actual weights and observations for each batch.
 
 ## Run locally
 
-Use Node.js 24.22.3+ within 24.x (LTS) or 26.13.1+ within 26.x (Current).
-
-```sh
-npm ci
-npm run dev
-```
-
-Open the local URL printed by the development server.
+Follow the [Node.js and npm setup](docs/development.md#setup) to start the development server.
+The guide also covers the [Basaltwater live preview and T3 Code actions](docs/development.md#basaltwater-development).
 
 ## Start working
 

@@ -1,2 +1,3 @@
-/.basaltwater export-ignore
+/.basaltwater/** export-ignore
+/.basaltwater/cleanup.json -export-ignore
 /docs/research/original-deodorant-report.md export-ignore

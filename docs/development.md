@@ -4,8 +4,9 @@
 
 ## Setup
 
-Use Node.js 24.22.3+ within 24.x (LTS) or 26.13.1+ within 26.x (Current). Install the locked
-dependencies and start Vite.
+Use Node.js 24.22.3+ within 24.x or 26.13.1+ within 26.x. GitHub Actions reads its runtime pin from
+[.node-version](../.node-version). Install the locked dependencies and
+start Vite from the project directory.
 
 ```sh
 npm ci
@@ -14,6 +15,28 @@ npm run dev
 
 Vite binds to loopback. Open the URL printed by the development server. Machine-specific service
 configuration belongs outside Git.
+
+## Basaltwater development
+
+Basaltwater on Debian is the reference development environment. The workbench runs in a browser
+and needs a secure context for saved-work operations that use Web Locks. Loopback is sufficient
+for local development. Use the Node and npm commands above on other development environments.
+On a managed host, `basaltw node status --project .` shows the selected runtime.
+[Basaltwater project standards](https://github.com/bluehexagons/basaltwater/blob/main/docs/agents/project-standards.md)
+
+Import the shared [T3 Code actions](../t3.json) from the project's **Actions** menu. They run the
+native commands in the selected checkout. Install dependencies in each new worktree before
+running its server or checks. For a worktree with a separate server, use the loopback port Vite
+prints for that checkout in T3's preview.
+
+Use the live Basaltwater preview for development and GitHub Pages for releases. Find the existing
+preview with `basaltwater-web preview list` or `basaltwater-web forward list`. Match its project
+or upstream listener to the intended checkout before using it. With hot reload, open the actual
+preview address and verify an asset or route affected by the change. For a supervised preview
+that needs a restart, use `basaltwater-web preview restart NAME --wait 60`. For an existing
+forward, use the same loopback port when restarting its development server. Keep the address
+stable because saved work follows the browser origin and drafts also follow the site path.
+[Basaltwater preview refresh guide](https://github.com/bluehexagons/basaltwater/blob/main/common/agent_skills/basaltwater-web-gateway/references/refresh.md)
 
 ## Commands
 
@@ -39,6 +62,22 @@ and most views render when first opened. When checking startup performance, meas
 load and direct tool links. Include the first visit and a repeat visit when testing navigation after
 startup.
 
+## Build output and evidence
+
+`npm run build` recreates `dist/`. Keep raw browser captures and logs in private storage outside
+the checkout. Keep reviewed findings in the [review archive](reviews/README.md). The
+[cleanup policy](../.basaltwater/cleanup.json) covers only the generated site output.
+
+Inspect the policy and preview that rule from the project directory before any authorized cleanup.
+
+```sh
+basaltw agent storage project "$PWD" --json
+basaltw agent storage clean-generated "$PWD" --rule build-output
+```
+
+On other environments, stop jobs serving `dist/` and inspect the directory before removing that
+generated output with local tools. Use `npm ci` to recreate the locked dependencies separately.
+
 ## Verify a change
 
 Run `npm run check` and `npm run build`. Cover mass conservation, input boundaries, and relevant
@@ -46,6 +85,12 @@ source constraints when changing calculations. For documentation changes, check 
 and heading anchors in the public export. For interface changes, exercise affected routes with
 keyboard navigation, both themes, and narrow and wide viewports. Use isolated browser data and
 fictional records. [Review archive](reviews/README.md)
+
+Chromium is the baseline used in recorded browser reviews. Use Basaltwater's
+[browser-testing workflow](https://github.com/bluehexagons/basaltwater/blob/main/common/agent_skills/basaltwater-browser-testing/SKILL.md)
+or open the loopback app in a clean browser profile and exercise the same routes.
+Run any additional browser or platform checks the change calls for and record which you tested.
+The npm check and build commands run without a browser installation.
 
 Verify the original report's SHA-256 when the historical file is present in a development checkout.
 The [research index](research/README.md#current-report) records its checksum.
@@ -86,7 +131,7 @@ August 31 research report and third-party formulations removed during release pr
 that history private.
 
 With the reviewed commit checked out in the private repository, run this block in Bash. The
-[archive attributes](../.gitattributes) exclude the original report and local configuration.
+[archive attributes](../.gitattributes) exclude the original report and private local configuration.
 The block prints the new checkout's path after verification.
 
 ```bash
