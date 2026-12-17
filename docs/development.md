@@ -4,7 +4,7 @@
 
 ## Setup
 
-Use Node.js 24.22.3+ within 24.x or 26.13.1+ within 26.x. GitHub Actions reads its runtime pin from
+Use Node.js 24.24.0+ within 24.x or 26.15.0+ within 26.x. GitHub Actions reads its runtime pin from
 [.node-version](../.node-version). Install the locked dependencies and
 start Vite from the project directory.
 
