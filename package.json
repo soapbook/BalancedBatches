@@ -16,11 +16,11 @@
     "check": "npm run fmt:check && npm run typecheck && npm run lint && npm test"
   },
   "devDependencies": {
-    "@types/node": "26.6.11",
-    "oxfmt": "0.79.0",
-    "oxlint": "1.97.0",
+    "@types/node": "26.6.12",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "typescript": "7.0.2",
-    "vite": "8.4.1"
+    "vite": "8.4.4"
   },
   "engines": {
     "node": "^24.22.3 || ^26.13.1"
