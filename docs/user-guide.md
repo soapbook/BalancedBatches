@@ -49,13 +49,17 @@ the current tab. Explicit saves in another tab update the saved-work list.
 
 ### Deodorants, lotions, and balms
 
+Select a chart row to see the ingredients and their percentages by weight. On narrow screens,
+choose **View ingredients** under the selected bar to jump to the list. **Use this recipe** loads
+a deodorant in its calculator. **Open calculator** returns to the working lotion or balm, including
+any adjustments. The chart and its ingredient list always show the reference proportions.
+
 Set the batch size, adjust ingredients, and inspect the weight table. The deodorant calculator
 uses parts by weight. To update a spoon-based estimate, choose **Edit conversions** in
 **Deodorant recipes** and enter your grams per tablespoon.
 
 Lotion and balm edits stay with each recipe through refresh in this tab. **Reset reference**
-restores proportions and suggested comparison levels while keeping batch size. Reference charts
-show the starting examples and adaptations.
+restores proportions and suggested comparison levels while keeping batch size.
 
 Use the lotion and balm sliders to adjust batch size or ingredient percentages, or choose a
 10, 30, 60, or 100 g batch. Exact numeric fields remain available. Ingredient sliders leave the

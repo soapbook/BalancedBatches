@@ -1,3 +1,4 @@
+import { linkRecipeDetail, referenceComposition } from "./recipe-chart.ts";
 import { workingDraft, persistDraft, draftDictionary } from "./draft-state.ts";
 import { glossaryLink } from "./glossary-data.ts";
 import { screenNavigation } from "./navigation.ts";
@@ -174,8 +175,13 @@ export function initCosmetics({
           "Make a fresh A/B/C set on another day using the same method.",
         ];
     $(`view-${kind}`).innerHTML = `
-      <div class="page-title"><div><h1>${lotion ? "Lotion recipes" : "Balms and body butters"}</h1><p>${lotion ? "Adjust a recipe and compare small batches." : "Adjust a balm or butter and compare its texture."}</p></div><div class="button-row"><button class="button primary" id="${id("prepare")}">Open base batch record</button><button class="button" id="${id("export-batch")}">Download base batch CSV</button></div></div>
-      <p class="caption recipe-context">Working recipe: <strong id="${id("context")}"></strong> · <a href="#${kind}/calculator">Change recipe or size</a></p>
+      <div class="page-title">
+        <div>
+          <h1>${lotion ? "Lotion recipes" : "Balms and body butters"}</h1>
+          <p class="recipe-context">Working recipe: <strong id="${id("context")}"></strong> · <a href="#${kind}/calculator">Change recipe or size</a></p>
+        </div>
+        <div class="button-row"><button class="button primary" id="${id("prepare")}">Open base batch record</button><button class="button" id="${id("export-batch")}">Download base batch CSV</button></div>
+      </div>
       ${screenNavigation(`${lotion ? "Lotion" : "Balm"} screens`, [
         [id("recipes"), "Recipes"],
         [id("calculator"), "Calculator"],
@@ -183,7 +189,7 @@ export function initCosmetics({
         [id("observation-panel"), "Observations"],
         [id("evidence"), "Findings"],
       ])}
-      <div class="cosmetic-comparison page-section" id="${id("recipes")}"><div class="panel cosmetic-chart"><div class="panel-heading"><h2>${lotion ? "Reference recipes" : "Recipes and material comparisons"}</h2><span class="badge">% BY WEIGHT</span></div><div class="chart-toolbar"><div class="segmented" aria-label="${prefix} chart"><button id="${id("composition")}" aria-pressed="true">Composition</button><button id="${id("ratios")}" aria-pressed="false">${lotion ? "Emulsifier : oil" : "Wax : oil"}</button></div></div><div id="${id("chart")}"></div><div id="${id("legend")}"></div><p class="caption">Select a legend ingredient to highlight its share. Bars show the references. Adjustments stay in this tab through refresh; Reset reference clears them.</p></div><aside class="panel cosmetic-reference" id="${id("reference-detail")}"></aside></div>
+      <div class="compare-layout page-section" id="${id("recipes")}"><div class="panel cosmetic-chart"><div class="panel-heading"><h2>${lotion ? "Reference recipes" : "Recipes and material comparisons"}</h2><span class="badge">% BY WEIGHT</span></div><div class="chart-toolbar"><div class="segmented" aria-label="${prefix} chart"><button id="${id("composition")}" aria-pressed="true">Composition</button><button id="${id("ratios")}" aria-pressed="false">${lotion ? "Emulsifier : oil" : "Wax : oil"}</button></div></div><div id="${id("chart")}"></div><div id="${id("legend")}"></div><p class="caption">Charts show the starting recipes. The calculator keeps your changes in this tab through refresh. Choose Reset reference to restore the original proportions.</p></div><aside class="panel detail-panel" id="${id("reference-detail")}" aria-labelledby="${id("reference-title")}" aria-live="polite"></aside></div>
       <div class="section-title page-section" id="${id("calculator")}"><p class="eyebrow">BATCH CALCULATOR</p><h2>${lotion ? "Scale or adjust a lotion" : "Scale or adjust a balm"}</h2></div>
       <div class="cosmetic-lab"><div class="panel cosmetic-controls"><div class="panel-heading"><h3>Recipe settings</h3><button class="text-button" id="${id("reset")}">Reset reference</button></div><label class="field">Reference ${prefix}<select id="${id("preset")}">${refs.map((r) => `<option value="${r.id}">${r.name}</option>`).join("")}</select></label>${adjustment("batch", "Batch size (g)")}<div class="cosmetic-percent-inputs">${adjustments.map((name) => adjustment(name, name + " (% by weight)")).join("")}</div><p class="caption">${lotion ? "Oil and glycerin replace water. Other ingredient percentages stay fixed." : "Wax and butter replace oil."}</p><div class="fixed-ingredients" id="${id("fixed")}"></div></div><div class="panel cosmetic-output"><div id="${id("batch-summary")}" aria-live="polite"></div><div id="${id("weights")}"></div><p class="caption">Shown to 0.001 g; check your scale in the batch record.</p><div class="button-row recipe-actions"><button class="button" id="${id("save-formula")}">Save to Formula library</button><button class="button" id="${id("edit-formula")}">Edit in workbench</button></div><section class="recipe-fragrance" id="${id("fragrance")}"></section></div></div>
       <div class="panel experiment-panel page-section" id="${id("comparison")}"><div class="panel-heading"><div><p class="eyebrow">COMPARISON / A, B, C</p><h2>${lotion ? "Compare three lotion proportions" : "Compare three balm proportions"}</h2></div><button class="button primary" id="${id("export-series")}">Download comparison CSV</button></div><div class="experiment-controls"><label class="field">Ingredient to change<select id="${id("variable")}">${variables()
@@ -249,26 +255,29 @@ export function initCosmetics({
             return `<button class="chart-row ${state.reference === r.id ? "selected" : ""}" data-${prefix}-reference="${r.id}" aria-pressed="${state.reference === r.id}" aria-label="${escape(r.name + ". " + accessible)}"><div class="row-title"><strong>${r.name}</strong><span class="row-stat">${state.mode === "composition" ? `${fmt(p[lotion ? "oil" : "wax"])}% ${lotion ? "carrier oil" : "wax"}` : ratioLabel}</span></div>${state.mode === "composition" ? stack(p, ingredientList) : `<div class="ratio-track" aria-hidden="true"><div class="ratio-fill" style="width:${ratio === null ? 0 : (ratio / max) * 100}%"></div></div>`}</button>`;
           })
           .join("");
+      linkRecipeDetail(el("chart"), el("reference-detail"));
       el("legend").innerHTML =
         state.mode === "composition"
-          ? legend([
-              ...(lotion
-                ? [
-                    { name: "Water", color: "#589acb" },
-                    { name: "Glycerin", color: "#279d96" },
-                  ]
-                : []),
-              { name: "Named oil", color: "#e2a143" },
-              { name: "Butter", color: "#e4cc9d" },
-              ...(lotion
-                ? [
-                    { name: "Emulsifier", color: "#a181cc" },
-                    { name: "Fatty thickener", color: "#be7b30" },
-                    { name: "Preservative blend", color: "#c96398" },
-                    { name: "Stock solution", color: "#a1a4b7" },
-                  ]
-                : [{ name: "Wax", color: "#be7b30" }]),
-            ])
+          ? `<p class="caption legend-hint">Select an ingredient to highlight its share.</p>${legend(
+              [
+                ...(lotion
+                  ? [
+                      { name: "Water", color: "#589acb" },
+                      { name: "Glycerin", color: "#279d96" },
+                    ]
+                  : []),
+                { name: "Named oil", color: "#e2a143" },
+                { name: "Butter", color: "#e4cc9d" },
+                ...(lotion
+                  ? [
+                      { name: "Emulsifier", color: "#a181cc" },
+                      { name: "Fatty thickener", color: "#be7b30" },
+                      { name: "Preservative blend", color: "#c96398" },
+                      { name: "Stock solution", color: "#a1a4b7" },
+                    ]
+                  : [{ name: "Wax", color: "#be7b30" }]),
+              ],
+            )}`
           : `<p class="caption ratio-denominator">${lotion ? "Emulsifier per gram of liquid oil; butter and thickener excluded." : "Liquid oil per gram of wax; butter excluded. No ratio is shown without wax."}</p>`;
       el("legend")
         .querySelectorAll<HTMLButtonElement>("[data-composition-choice]")
@@ -337,8 +346,12 @@ export function initCosmetics({
     function renderReference() {
       const r = reference(),
         basis = r.basis || (lotion ? "Published recipe" : "Material comparison");
-      el("reference-detail").innerHTML =
-        `<p class="eyebrow">${escape(basis)}</p><h2>${escape(r.name)}</h2><p>${escape(lotion ? r.summary : r.observation)}</p><details class="reference-notes"><summary>Recipe notes and method${r.adaptation ? " · adapted" : ""}</summary>${r.adaptation ? `<p>${escape(r.adaptation)}</p>` : ""}${r.original ? `<p>${escape(r.original)}</p>` : ""}${r.process ? `<p>${escape(r.process)}</p>` : ""}<p>${escape(r.constraints || "Oil, wax grade, temperature, and cooling procedure can change the result.")}</p></details><div class="audit-refs">${link(r.source)}</div>`;
+      el("reference-detail").innerHTML = `<p class="eyebrow">${escape(basis)}</p>
+        <h2 id="${id("reference-title")}">${escape(r.name)}</h2>
+        <p class="detail-note">${escape(lotion ? r.summary : r.observation)}</p>
+        ${referenceComposition(itemsFor(r), pFor(r), "Reference % by weight")}
+        <a class="button primary" href="#${kind}/calculator">Open calculator</a>
+        <details class="reference-notes"><summary>Recipe notes and method${r.adaptation ? " · adapted" : ""}</summary>${r.adaptation ? `<p>${escape(r.adaptation)}</p>` : ""}${r.original ? `<p>${escape(r.original)}</p>` : ""}${r.process ? `<p>${escape(r.process)}</p>` : ""}<p>${escape(r.constraints || "Oil, wax grade, temperature, and cooling procedure can change the result.")}</p></details><div class="audit-refs">${link(r.source)}</div>`;
       el("variable").innerHTML = variables()
         .map(([key, label]) => `<option value="${key}">${escape(label)}</option>`)
         .join("");

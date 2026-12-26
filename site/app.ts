@@ -1,3 +1,4 @@
+import { linkRecipeDetail, referenceComposition } from "./recipe-chart.ts";
 import { initToolSwitcher } from "./tool-switcher.ts";
 import { registerPageLifecycle } from "./page-lifecycle.ts";
 import { workingDraft, persistDraft, draftFields, restoreDraftFields } from "./draft-state.ts";
@@ -187,9 +188,10 @@ function renderChart() {
           .filter((i) => p[i.id] > 0)
           .map((i) => `${i.name} ${pct(p[i.id])}`)
           .join(", ");
-        return `<button class="chart-row ${state.selected === f.id ? "selected" : ""}" data-formula="${f.id}" aria-pressed="${state.selected === f.id}" aria-label="${f.name}. ${accessible}"><div class="row-title"><span><span class="row-number">${f.number}</span><strong>${f.short}</strong></span><span class="row-stat">${state.mode === "composition" ? `${pct(m.soda)} soda` : `${fmt(m.sodaStarch, 2)} : 1`}</span></div>${state.mode === "composition" ? stack(p) : `<div class="ratio-track" aria-hidden="true"><div class="ratio-fill" style="width:${((m.sodaStarch || 0) / axisMax) * 100}%"></div></div>`}</button>`;
+        return `<button class="chart-row ${state.selected === f.id ? "selected" : ""}" data-formula="${f.id}" aria-pressed="${state.selected === f.id}" aria-label="${f.number} ${f.short}. ${accessible}"><div class="row-title"><span><span class="row-number">${f.number}</span><strong>${f.short}</strong></span><span class="row-stat">${state.mode === "composition" ? `${pct(m.soda)} soda` : `${fmt(m.sodaStarch, 2)} : 1`}</span></div>${state.mode === "composition" ? stack(p) : `<div class="ratio-track" aria-hidden="true"><div class="ratio-fill" style="width:${((m.sodaStarch || 0) / axisMax) * 100}%"></div></div>`}</button>`;
       })
       .join("");
+  linkRecipeDetail($("chart"), $("formula-detail"));
   $("legend").innerHTML =
     state.mode === "composition"
       ? legend()
@@ -239,9 +241,17 @@ function updateSpotlight() {
 }
 function renderDetail() {
   const f = required(formulas.find((f) => f.id === state.selected)),
-    m = metrics(weights(f.id));
-  $("formula-detail").innerHTML =
-    `<p class="eyebrow">SELECTED FORMULA / ${f.number}</p><h2 id="formula-detail-title">${f.name}</h2><p class="detail-format">${f.format}</p><div class="detail-stat"><div><strong>${pct(m.soda)}</strong><span>baking soda</span></div><div><strong>${fmt(m.powderCarrier, 2)} : 1</strong><span>powder : oil + butter</span></div></div><p class="detail-note">${f.tradeoff}</p><details><summary>Recipe notes and method</summary><p>${f.original}</p><p>${f.method}</p><p>${f.note}</p></details><div class="detail-meta"><span>${f.rating}</span>${link(f.source)}</div><button class="button primary" id="use-formula">Use this recipe</button>`;
+    amounts = weights(f.id),
+    m = metrics(amounts);
+  $("formula-detail").innerHTML = `<p class="eyebrow">Selected recipe · ${f.number}</p>
+    <h2 id="formula-detail-title">${f.name}</h2>
+    <p class="detail-format">${f.format}</p>
+    <div class="detail-stat"><div><strong>${pct(m.soda)}</strong><span>baking soda</span></div><div><strong>${fmt(m.powderCarrier, 2)} : 1</strong><span>powder : oil + butter</span></div></div>
+    ${referenceComposition(ingredients, normalize(amounts), "Estimated % by weight")}
+    <button class="button primary" id="use-formula">Use this recipe</button>
+    <p class="detail-note">${f.tradeoff}</p>
+    <details class="reference-notes"><summary>Recipe notes and method</summary><p>${f.original}</p><p>${f.method}</p><p>${f.note}</p></details>
+    <div class="detail-meta"><span>${f.rating}</span>${link(f.source)}</div>`;
   $("use-formula").addEventListener("click", () => {
     loadPreset(state.selected);
     location.hash = "lab";
