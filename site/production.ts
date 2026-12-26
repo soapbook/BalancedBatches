@@ -229,8 +229,9 @@ export function initProduction({
           b[1].record.notes.batchId || b[1].record.formula.name,
         ),
       );
+    const total = `${all.size} ${all.size === 1 ? "batch" : "batches"}`;
     $("production-batch-count").textContent =
-      `${entries.length} of ${all.size} ${all.size === 1 ? "batch" : "batches"}`;
+      entries.length === all.size ? total : `${entries.length} of ${total}`;
     $("production-current-name").textContent = record.notes.batchId || "Untitled batch";
     $("production-current-formula").textContent =
       `${record.formula.name} · ${record.notes.date || "No date"}`;
@@ -248,7 +249,20 @@ export function initProduction({
               (material) => material.actual !== null,
             ).length;
             const state = entry.dirty ? (saved.has(id) ? "Unsaved changes" : "Draft") : "Saved";
-            return `<article class="record-card ${id === record.id ? "current" : ""}"><div class="panel-heading"><span class="badge ${entry.dirty ? "" : "saved"}">${state}</span>${id === record.id ? '<span class="caption">Currently open</span>' : ""}</div><h3>${esc(r.notes.batchId || "Untitled batch")}</h3><p>${esc(r.formula.name)}</p><dl class="record-card-details"><div><dt>Date</dt><dd>${esc(r.notes.date || "Not entered")}</dd></div><div><dt>Batch</dt><dd>${grams}</dd></div><div><dt>Weights</dt><dd>${measured} recorded</dd></div></dl>${r.notes.observations ? `<p class="caption batch-preview">${esc(r.notes.observations)}</p>` : ""}<button class="button" data-open-batch="${esc(id)}" aria-label="Open record: ${esc(r.notes.batchId || r.formula.name)}">Open record →</button></article>`;
+            return `<article class="record-card ${id === record.id ? "current" : ""}">
+              <div class="record-description">
+                <div class="record-status"><span class="badge ${entry.dirty ? "" : "saved"}">${state}</span>${id === record.id ? '<span class="caption">Currently open</span>' : ""}</div>
+                <h3>${esc(r.notes.batchId || "Untitled batch")}</h3>
+                <p>${esc(r.formula.name)}</p>
+                ${r.notes.observations ? `<p class="caption batch-preview">${esc(r.notes.observations)}</p>` : ""}
+              </div>
+              <dl class="record-card-details">
+                <div><dt>Date</dt><dd>${esc(r.notes.date || "Not entered")}</dd></div>
+                <div><dt>Batch</dt><dd>${grams}</dd></div>
+                <div><dt>Weights</dt><dd>${measured} recorded</dd></div>
+              </dl>
+              <button class="button" data-open-batch="${esc(id)}" aria-label="Open record: ${esc(r.notes.batchId || r.formula.name)}">Open record →</button>
+            </article>`;
           })
           .join("")
       : '<div class="empty-state"><p>No batches match these filters.</p><button class="button" data-clear-batches>Clear filters</button></div>';
@@ -371,7 +385,24 @@ export function initProduction({
         JSON.stringify(f.items) === JSON.stringify(record.formula.items),
     );
     $("view-production").innerHTML = `
-      <div class="page-title"><div><h1>Batch records</h1><p>Plan quantities, record actual weights, and track costs and yield.</p></div><span class="badge" id="production-save-status"></span></div>
+      <div class="page-title production-records">
+        <div class="record-heading">
+          <div class="record-status"><a href="#production/batches">← All batches</a><span class="badge" id="production-save-status"></span></div>
+          <h1><span class="batch-index-heading">Batch records</span><span id="production-current-name"></span></h1>
+          <p class="batch-index-heading">Plan quantities, record actual weights, and track costs and yield.</p>
+          <p id="production-current-formula"></p>
+        </div>
+        <div class="button-row">
+          <button class="button primary" id="production-save">Save record</button>
+          <details class="record-actions">
+            <summary>More actions</summary>
+            <div class="record-actions-menu">
+              <div class="button-row"><button class="button" id="production-new">New record</button><button class="button" id="production-copy">Copy record</button><button class="button" id="production-remove">Remove saved copy</button></div>
+              <p class="caption">New record clears measurements and lots. Copy record keeps all entries.</p>
+            </div>
+          </details>
+        </div>
+      </div>
       ${screenNavigation("Batch record screens", [
         ["production-batches", "All batches"],
         ["production-overview", "Overview"],
@@ -382,12 +413,38 @@ export function initProduction({
         ["production-process", "Making notes & fills"],
         ["production-files", "Files"],
       ])}
-      <div class="panel production-records"><div class="production-record-top"><div><a href="#production/batches">← All batches</a><h2 id="production-current-name"></h2><p class="caption" id="production-current-formula"></p></div><div class="button-row"><button class="button primary" id="production-save">Save record</button><details class="record-actions"><summary>More actions</summary><div class="record-actions-menu"><div class="button-row"><button class="button" id="production-new">New record</button><button class="button" id="production-copy">Copy record</button><button class="button" id="production-remove">Remove saved copy</button></div><p class="caption">New record clears measurements and lots. Copy record keeps all entries.</p></div></details></div></div></div><p class="error" id="production-storage-message" role="status"></p><div id="production-conflict" class="note draft-conflict" role="status" hidden><p id="production-conflict-message"></p><button class="button" id="production-resolve-conflict"></button></div><div id="production-calculation-error" class="note" role="status" hidden><p id="production-calculation-message"></p><button class="button" id="production-review-inputs">Review inputs</button></div>
-      <section class="panel production-panel" id="production-batches"><div class="panel-heading"><h2>Browse your batches</h2><div class="button-row"><button class="button primary" id="production-browser-new">Start a new batch</button><a class="button" id="production-browser-files" href="${batchHref("production/files")}">Import or download</a></div></div><div class="production-grid three"><label class="field">Search batches<input type="search" id="production-batch-search" placeholder="Name, recipe, date, or notes" maxlength="300"></label><label class="field">Show<select id="production-batch-filter"><option value="all">Saved batches and drafts</option><option value="saved">Saved batches</option><option value="drafts">Unsaved drafts and changes</option></select></label><label class="field">Sort<select id="production-batch-sort"><option value="date">Batch date · newest first</option><option value="opened">Most recently started</option><option value="name">Batch name</option></select></label></div><p class="caption" id="production-batch-count" role="status"></p><div class="batch-list" id="production-batch-list"></div><p class="caption">Drafts stay in this tab through refresh. Save records to share them with other tabs and include them in backups.</p></section>
+      <p class="error" id="production-storage-message" role="status"></p><div id="production-conflict" class="note draft-conflict" role="status" hidden><p id="production-conflict-message"></p><button class="button" id="production-resolve-conflict"></button></div><div id="production-calculation-error" class="note" role="status" hidden><p id="production-calculation-message"></p><button class="button" id="production-review-inputs">Review inputs</button></div>
+      <section class="panel production-panel" id="production-batches">
+        <div class="panel-heading">
+          <div class="batch-list-heading"><h2>Your batches</h2><span class="caption" id="production-batch-count" role="status"></span></div>
+          <div class="button-row"><button class="button primary" id="production-browser-new">New batch</button><a class="button" id="production-browser-files" href="${batchHref("production/files")}">Import or download</a></div>
+        </div>
+        <div class="production-grid three">
+          <label class="field">Search batches<input type="search" id="production-batch-search" placeholder="Name, recipe, date, or notes" maxlength="300"></label>
+          <label class="field">Show<select id="production-batch-filter"><option value="all">Saved and drafts</option><option value="saved">Saved batches</option><option value="drafts">Unsaved drafts and changes</option></select></label>
+          <label class="field">Sort<select id="production-batch-sort"><option value="date">Newest batch date</option><option value="opened">Most recently started</option><option value="name">Batch name</option></select></label>
+        </div>
+        <div class="batch-list" id="production-batch-list"></div>
+        <p class="caption">Drafts stay in this tab through refresh. Save records to share them with other tabs and include them in backups.</p>
+      </section>
       <section id="production-overview" aria-label="Batch overview"></section>
       <div class="panel production-panel production-reference page-section" id="production-recipe"><div class="panel-heading"><h2>Recipe and batch details</h2><div class="button-row"><button class="button" id="production-library">Save base formula</button><button class="button" id="production-experiment">Plan a comparison</button><a href="#practice">Research &amp; practice ↗</a></div></div><div class="production-grid two"><label class="field">Load a formula<select aria-label="Load a formula" id="production-reference"><option value="">${knownRef ? "Choose a new reference" : "Current transferred / imported formula"}</option>${refs.map((f) => `<option value="${f.key}" ${knownRef?.key === f.key ? "selected" : ""}>${f.category} · ${esc(f.choiceLabel ?? f.name)}</option>`).join("")}</select></label><div><p class="production-formula-name">${esc(record.formula.name)}</p>${record.formula.libraryRef ? `<p class="caption"><a href="${libraryHref(record.formula)}">${esc(libraryBasis(record.formula))}</a></p>` : ""}<p class="caption">${source(record.formula.source) ? link(record.formula.source) : "Working formula"}</p></div></div><div class="production-grid four">${["batchId", "version", "date", "operator"].map((k) => note(k)).join("")}</div><details class="reference-notes"><summary>Recipe notes and method</summary><p class="caption" id="production-provenance">${esc(record.formula.method)}</p></details><details id="production-origin"><summary>Ingredient origin and processing</summary><div id="production-origin-result"></div></details></div>
       <div class="panel production-panel" id="production-plan" data-page-section><div class="panel-heading"><h2>Batch size and filling plan</h2><span class="badge">BATCH PLAN</span></div><div class="production-grid three">${field("units", "Planned containers", 1, 1000, 1)}${field("fill", "Product per container (g)", 0.1, 5000)}${field("extra", "Extra fill per container (g)", 0, 1000)}${field("retain", "Sample to keep (g)", 0, 10000)}${field("loss", "Expected loss when transferring (%)", 0, 90)}</div><div class="production-budget" id="production-budget" aria-live="polite"></div><p class="caption">Includes fills, kept samples, and expected losses. <a href="#practice/calculations">Calculation notes</a>.</p></div>
-      <div class="panel production-panel" id="production-weigh" data-page-section><div class="panel-heading"><h2>Weigh ingredients</h2><label class="weighing-details-toggle"><input id="production-weighing-details" type="checkbox" ${weighingView.details ? "checked" : ""}>Show calculation details</label></div><details class="reference-notes weighing-scale-settings" id="production-scale-settings" ${weighingView.scale ? "open" : ""}><summary>Scale settings · <span id="production-scale-step"></span></summary><div class="production-grid two">${field("resolution", "Smallest scale display step (g)", 0.0001, 10)}${field("tolerance", "Rounding limit (%)", 0.01, 100)}${field("minimumWeight", "Documented minimum weight (g) · optional", 0.0001, 5000)}${note("scaleMinimumDocument")}</div><p id="production-scale-summary" class="caption"></p></details><div class="weighing-progress"><p id="production-weighing-progress" class="caption" role="status"></p><button class="button" id="production-next-weight">Next missing weight</button></div><div class="weighing-track" id="production-weighing-track" role="progressbar" aria-label="Ingredient weights entered" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span></span></div><div id="production-formulation-notes" class="note"></div><div id="production-weights"></div><div id="production-outside-weights"></div><div id="production-actual" aria-live="polite"></div><p class="caption">For flagged amounts, use a suitable scale or a larger batch. ${glossaryLink("rounding-bound", "About rounding")} · <a href="#practice/calculations">Weighing calculations</a>.</p></div>
+      <div class="panel production-panel" id="production-weigh" data-page-section>
+        <div class="weighing-progress">
+          <div><h2>Weigh ingredients</h2><p id="production-weighing-progress" class="caption" role="status"></p></div>
+          <button class="button" id="production-next-weight">Next missing weight</button>
+        </div>
+        <div class="weighing-track" id="production-weighing-track" role="progressbar" aria-label="Ingredient weights entered" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span></span></div>
+        <div class="weighing-tools">
+          <details class="reference-notes weighing-scale-settings" id="production-scale-settings" ${weighingView.scale ? "open" : ""}>
+            <summary>Scale settings <span id="production-scale-step"></span></summary>
+            <div class="production-grid two">${field("resolution", "Smallest scale display step (g)", 0.0001, 10)}${field("tolerance", "Rounding limit (%)", 0.01, 100)}${field("minimumWeight", "Documented minimum weight (g) · optional", 0.0001, 5000)}${note("scaleMinimumDocument")}</div>
+            <p id="production-scale-summary" class="caption"></p>
+          </details>
+          <label class="weighing-details-toggle"><input id="production-weighing-details" type="checkbox" ${weighingView.details ? "checked" : ""}>Show calculation details</label>
+        </div>
+        <div id="production-formulation-notes" class="note"></div><div id="production-weights"></div><div id="production-outside-weights"></div><div id="production-actual" aria-live="polite"></div><p class="caption">For flagged amounts, use a suitable scale or a larger batch. ${glossaryLink("rounding-bound", "About rounding")} · <a href="#practice/calculations">Weighing calculations</a>.</p></div>
       <div class="panel production-panel" id="production-material-window" data-page-section ${record.formula.category === "lotion" ? "" : "hidden"}><div class="panel-heading"><h2>Preservative checks</h2><span class="badge">DOSE / pH / TEMPERATURE</span></div><p class="caption">Check the exact preservative blend against supplier and recipe guidance. Matching ranges does not establish preservation. <a href="#practice/production">Testing notes</a>.</p><div class="production-grid three">${field("pHValue", "Measured pH", 0, 14)}${field("preservativeTemperature", "Preservative addition temperature (°C)", -20, 150)}${note("preservativeDocument")}</div><div id="production-material-check" aria-live="polite"></div></div>
       <details class="panel production-details" id="production-fragrance" data-page-section>
         <summary><span>Fragrance variation</span><span class="caption">Concentrations and supplier limits</span></summary>
@@ -886,11 +943,25 @@ export function initProduction({
                 : []),
               ...(i.minimumWeightFlag ? ["Below documented minimum weight"] : []),
             ];
-            return `<tr><td><strong>${esc(i.name)}</strong><small>${esc(i.phase)}</small></td><td data-label="Scale target (g)" class="number target-weight">${summaryNumber(i.rounded, [i.target])}${flags.map((flag) => `<small>${flag}</small>`).join("")}</td><td data-label="Actual (g)"><input aria-label="${esc(i.name)} actual grams" type="number" inputmode="decimal" min="0" max="10000" step="any" data-material="${i.id}" data-key="actual" value="${m.actual ?? ""}"></td><td data-label="Supplier / lot" class="material-lot"><input aria-label="${esc(i.name)} supplier and lot" data-material="${i.id}" data-key="lot" value="${esc(m.lot)}" maxlength="2000"></td><td data-label="% by weight" class="number" data-weighing-detail>${summaryNumber(i.percent)}</td><td data-label="Unrounded target (g)" class="number" data-weighing-detail>${summaryNumber(i.target, [i.rounded])}</td><td data-label="Rounding bound" class="${i.flag || i.minimumWeightFlag ? "error" : ""}" data-weighing-detail>${i.bound < 0.01 ? "&lt;0.01%" : fmt(i.bound, 2) + "%"}${i.flag ? "<small>Over limit or rounds to zero</small>" : "<small>Within rounding limit</small>"}</td></tr>`;
+            return `<tr>
+              <th scope="row">${esc(i.name)}<small>${esc(i.phase)}</small></th>
+              <td data-label="Scale target (g)" class="number target-weight">${summaryNumber(i.rounded, [i.target])}${flags.map((flag) => `<small>${flag}</small>`).join("")}</td>
+              <td data-label="Actual (g)"><input aria-label="${esc(i.name)} actual grams" type="number" inputmode="decimal" min="0" max="10000" step="any" data-material="${i.id}" data-key="actual" value="${m.actual ?? ""}"></td>
+              <td data-label="Supplier / lot" class="material-lot"><input aria-label="${esc(i.name)} supplier and lot" data-material="${i.id}" data-key="lot" value="${esc(m.lot)}" maxlength="2000"></td>
+              <td data-label="% by weight" class="number" data-weighing-detail>${summaryNumber(i.percent)}</td>
+              <td data-label="Unrounded target (g)" class="number" data-weighing-detail>${summaryNumber(i.target, [i.rounded])}</td>
+              <td data-label="Rounding bound" class="${i.flag || i.minimumWeightFlag ? "error" : ""}" data-weighing-detail>${i.bound < 0.01 ? "&lt;0.01%" : fmt(i.bound, 2) + "%"}${i.flag ? "<small>Over limit or rounds to zero</small>" : "<small>Within rounding limit</small>"}</td>
+            </tr>`;
           })
-          .join(
-            "",
-          )}</tbody><tfoot><tr><td>Batch totals</td><td data-label="Scale targets (g)" class="number">${summaryNumber(rows.reduce((a, i) => a + i.rounded, 0))}</td><td data-label="Recorded (g)" id="production-actual-total"></td><td>${rows.length} ingredients</td><td data-weighing-detail class="number">100</td><td data-label="Unrounded targets (g)" data-weighing-detail class="number">${summaryNumber(plan.batch)}</td><td data-weighing-detail>${rows.filter((i) => i.flag).length} rounding flags · ${rows.filter((i) => i.minimumWeightFlag).length} below entered minimum</td></tr></tfoot></table></div><p class="caption">Enter moves to the next actual weight; Shift+Enter moves back. Targets are individual ingredient weights, not cumulative scale readings.</p>`;
+          .join("")}</tbody><tfoot><tr>
+              <th scope="row">Batch totals</th>
+              <td data-label="Scale targets (g)" class="number">${summaryNumber(rows.reduce((a, i) => a + i.rounded, 0))}</td>
+              <td data-label="Recorded (g)" id="production-actual-total"></td>
+              <td>${rows.length} ingredients</td>
+              <td data-weighing-detail data-label="% by weight" class="number">100</td>
+              <td data-label="Unrounded targets (g)" data-weighing-detail class="number">${summaryNumber(plan.batch)}</td>
+              <td data-weighing-detail>${rows.filter((i) => i.flag).length} rounding flags · ${rows.filter((i) => i.minimumWeightFlag).length} below entered minimum</td>
+            </tr></tfoot></table></div><p class="caption">Weigh each ingredient separately against its target. Press Enter for the next reading or Shift+Enter to go back.</p>`;
       $("production-ingredient-costs").innerHTML =
         `<div class="production-table-scroll" role="region" tabindex="0" aria-label="Ingredient prices"><table class="ingredient-cost-sheet"><thead><tr><th>Ingredient</th><th class="number">Planned weight (g)</th><th>Price ($ / kg)</th><th class="number">Planned cost ($)</th></tr></thead><tbody>${rows.map((i) => `<tr><th scope="row">${esc(i.name)}</th><td data-label="Planned weight (g)" class="number">${summaryNumber(i.target)}</td><td data-label="Price ($ / kg)"><input type="number" min="0" max="1000000000" step="any" inputmode="decimal" aria-label="${esc(i.name)} cost per kilogram" data-material="${i.id}" data-key="price" value="${material(i.id).price ?? ""}"></td><td class="number" data-label="Planned cost ($)" data-cost-line="${i.id}"></td></tr>`).join("")}</tbody></table></div>`;
       renderOutside();

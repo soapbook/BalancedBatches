@@ -198,6 +198,8 @@ your text as a separate unsaved note before opening the latest saved entry.
 
 In Batch records, use **All batches** to search by name, recipe, date, or notes. Filter saved batches
 or unsaved drafts, then choose **Open record**. The search stays in place when you return to the list.
+The record header keeps the batch name, recipe, date, save status, and **Save record** together
+as you switch screens. **More actions** includes copying the current record and starting a new one.
 Open record starts with an **Overview** of planned and weighed quantities, recovered product,
 container fills, and observations. Its links open the relevant worksheet. Use the screen links
 (or the mobile Screen selector) for Batch plan, Weigh ingredients, Making notes & fills, Costs,
