@@ -4,7 +4,7 @@
 
 ## Setup
 
-Use Node.js 24.24.0+ within 24.x or 26.15.0+ within 26.x. GitHub Actions reads its runtime pin from
+Use Node.js 26.15.0 or later within 26.x. GitHub Actions reads its runtime pin from
 [.node-version](../.node-version). Install the locked dependencies and
 start Vite from the project directory.
 
@@ -14,8 +14,8 @@ npm run dev
 ```
 
 Vite binds to loopback. Open the URL printed by the development server. The research report links
-serve the maintained Markdown in both development and production builds. Machine-specific service
-configuration belongs outside Git.
+serve the maintained Markdown in both development and production builds, including deployments
+under a subdirectory. Machine-specific service configuration belongs outside Git.
 
 ## Basaltwater development
 
