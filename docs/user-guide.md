@@ -11,9 +11,9 @@ formula first if you want to keep versions and link several batches to it.
 
 ## Find the right page
 
-Use the sidebar or **Find a tool** to open a page. On narrow screens, choose a page from
-**Workspace**, then switch worksheets with **Screen** when available. You can also append a route
-from the table to the workspace URL.
+Use the sidebar or **Find a tool** to open a page. On a phone, tap the magnifying glass to
+search or choose a page from the menu beside it. Use **Screen** to switch worksheets when
+available. You can also append a route from the table to the workspace URL.
 
 | Page                 | Route          | Use it for                                          |
 | -------------------- | -------------- | --------------------------------------------------- |
@@ -33,7 +33,11 @@ from the table to the workspace URL.
 | Glossary             | `#glossary`    | Look up terms and examples                          |
 | Sources              | `#sources`     | Search references and evidence limits               |
 
-Workspace home opens by default. Search **Saved work** by name, ingredient, or notes, and filter
+Workspace home opens by default. Start with the **First batch guide** or go straight to the
+**Formula workbench**, **Scent studio**, or **Ingredient library**. After your first save,
+these shortcuts take up less space to bring **Saved work** closer to the top.
+
+Search **Saved work** by name, ingredient, or notes, and filter
 by formula, batch record, or comparison. The search includes earlier formula versions, formula
 notebook entries, and comparison observations. Archived formulas are labelled and remain findable.
 Results open the latest saved formula version or the selected record, retaining any working copy

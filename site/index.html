@@ -27,6 +27,7 @@
     <title>Workspace · Balanced Batches</title>
     <link rel="icon" type="image/svg+xml" href="./mark.svg" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./home.css" />
     <script type="module" src="./app.ts"></script>
   </head>
   <body>
@@ -213,7 +214,152 @@
     <div class="workspace">
       <main id="main" tabindex="-1">
         <p class="sr-only" id="toast-status" role="status" aria-atomic="true"></p>
-        <section id="view-home" class="view"></section>
+        <section id="view-home" class="view" hidden>
+          <div class="page-title">
+            <h1>Workspace</h1>
+            <a class="button" href="#library/files">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+              </svg>
+              Backup &amp; import
+            </a>
+          </div>
+          <nav class="home-tools" aria-label="Formulation tools">
+            <a class="home-guide" href="#start">
+              <svg class="nav-icon tool-guide" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="m16 8-2 6-6 2 2-6 6-2Z" />
+              </svg>
+              <div>
+                <h2>First batch guide</h2>
+                <p>
+                  Choose a balm, body butter, or lotion. Follow the recipe and take notes as you go.
+                </p>
+                <span class="button primary">
+                  Open guide
+                  <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 12h16m-6-6 6 6-6 6" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+            <a class="panel home-tool" href="#ingredients/workbench">
+              <svg class="nav-icon tool-formula" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M8.5 3h7M10 3v6l-6 9.5A1.7 1.7 0 0 0 5.5 21h13a1.7 1.7 0 0 0 1.5-2.5L14 9V3"
+                />
+                <path d="M7 14q2.5-1.6 5 0t5 0M14 7h-2" />
+              </svg>
+              <strong>Formula workbench</strong>
+              <span>Build a formula and adjust ingredient proportions by weight.</span>
+            </a>
+            <a class="panel home-tool" href="#scents">
+              <svg class="nav-icon tool-scent" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 7h6m-3 0V3H8m4 0h2M9 10h6a5.5 5.5 0 0 1 0 11H9a5.5 5.5 0 0 1 0-11Z" />
+                <path
+                  d="M14 16a2 2 0 0 1-4 0c0-1.1 2-3.3 2-3.3s2 2.2 2 3.3ZM17 3h.1m3-1.5h.1M20 5h.1"
+                />
+              </svg>
+              <strong>Scent studio</strong>
+              <span>Set blend proportions and calculate trial weights for each oil.</span>
+            </a>
+            <a class="panel home-tool" href="#ingredients/library">
+              <svg class="nav-icon tool-ingredient" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 21v-7C12 7 9 5 3 5c0 5 2.8 8 9 8m0 4c0-5.3 3.5-8 9-8 0 5.4-3 8-9 8Zm0-7c0-4 2.4-7 7-7 0 4.2-2.7 6.6-7 7Z"
+                />
+              </svg>
+              <strong>Ingredient library</strong>
+              <span>Compare ingredient properties, uses, and handling notes.</span>
+            </a>
+          </nav>
+          <section class="home-recent" id="home-recent" aria-labelledby="home-recent-title" hidden>
+            <h2 id="home-recent-title">Recent tools in this tab</h2>
+            <div id="home-recent-links"></div>
+          </section>
+          <div class="home-layout">
+            <section class="home-saved" aria-labelledby="home-saved-title">
+              <h2 id="home-saved-title">Saved work</h2>
+              <div class="panel">
+                <div class="home-filters" id="home-filters" hidden>
+                  <label class="field"
+                    >Find saved work
+                    <input
+                      id="home-search"
+                      type="search"
+                      maxlength="500"
+                      placeholder="Name, ingredient, or notes"
+                    />
+                  </label>
+                  <label class="field"
+                    >Show
+                    <select id="home-kind">
+                      <option value="all">All saved work</option>
+                      <option value="formula">Formulas</option>
+                      <option value="batch">Batch records</option>
+                      <option value="comparison">Comparisons</option>
+                    </select>
+                  </label>
+                </div>
+                <p class="caption" id="home-count" role="status"></p>
+                <div id="home-results"></div>
+                <button class="button" id="home-more" hidden>Show more</button>
+                <p id="home-error" class="error" role="status" hidden></p>
+              </div>
+            </section>
+            <section class="home-reference" aria-labelledby="home-reference-title">
+              <h2 id="home-reference-title">Recipes &amp; reference</h2>
+              <div class="panel">
+                <a href="#compare">
+                  <svg class="nav-icon" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect x="8" y="4" width="16" height="24" rx="4" fill="#dccdf6" />
+                    <path d="M8 14h16v10H8z" fill="#f5efff" />
+                    <path d="M13 19h6" />
+                  </svg>
+                  Deodorant recipes
+                </a>
+                <a href="#lotions">
+                  <svg class="nav-icon" viewBox="0 0 32 32" aria-hidden="true">
+                    <path d="M15 7V3h7l2 1M11 10V7h8v3" />
+                    <rect x="7" y="10" width="16" height="19" rx="4" fill="#badfd6" />
+                    <path d="M7 16h16v8H7z" fill="#effbf8" />
+                    <path d="M13 20h4" />
+                  </svg>
+                  Lotion recipes
+                </a>
+                <a href="#balms">
+                  <svg class="nav-icon" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect x="4" y="10" width="24" height="16" rx="4" fill="#f8d8bc" />
+                    <rect x="3" y="7" width="26" height="6" rx="2" fill="#fdf1de" />
+                    <path d="M12 19.5h8" />
+                  </svg>
+                  Balms &amp; butters
+                </a>
+                <a href="#practice">
+                  <svg class="nav-icon" viewBox="0 0 32 32" aria-hidden="true">
+                    <path
+                      d="M16 9C12 6 7 5 3 6v18c4-1 9 0 13 3 4-3 9-4 13-3V6c-4-1-9 0-13 3Z"
+                      fill="#d4e4f9"
+                    />
+                    <path d="M16 9v18m-9-15 5 1.5M7 16l5 1.5M25 12l-5 1.5m5 2.5-5 1.5" />
+                  </svg>
+                  Research &amp; practice
+                </a>
+              </div>
+            </section>
+          </div>
+          <div class="home-storage-note">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="10" width="14" height="11" rx="2" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
+            </svg>
+            <p class="caption">
+              Saved work stays in this browser. Drafts survive a refresh in this tab. Save or
+              download them before closing the tab or changing site addresses.
+              <a href="#library/files">Manage backups</a>
+            </p>
+          </div>
+        </section>
         <section id="view-start" class="view" hidden></section>
         <section id="view-compare" class="view" hidden>
           <div class="page-title">

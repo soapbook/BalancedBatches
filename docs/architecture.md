@@ -10,8 +10,9 @@ calculations, and page rendering are separate modules. Calculations run in the b
 no server API for formulas or observations. Browser storage holds explicitly saved work.
 
 [app.ts](../site/app.ts) assembles sources and selects hash routes. [index.html](../site/index.html)
-contains the shared shell and static deodorant sections. Home and the deodorant tools initialize
-at startup. Other tools build their views on first visit or when another tool transfers work to them.
+contains the shared shell, workspace home, and static deodorant sections. Home and the deodorant
+tools initialize at startup. Other tools build their views on first visit or when another tool
+transfers work to them.
 Lotions and balms share one initializer. Once mounted, a view keeps its controls and draft in memory.
 Route changes show one view, mark its navigation link, and focus its heading or the requested detail.
 Working drafts survive reloads in per-tab session storage. The First batch guide uses the shared
@@ -51,6 +52,8 @@ Shared modules:
   and batch results use their existing addresses; comparison results use the existing draft-aware
   open callback. Workspace events refresh saved results across tabs. Recent tool paths and home
   filters use optional per-tab preferences and are excluded from backups.
+  [Home styles](../site/home.css) use the visibility of the saved-work filters to compact the
+  shortcuts. The layout stays compact even when a search returns no matches.
 - [formula-roles.ts](../site/formula-roles.ts): shared explicit-dose rules for the workbench,
   comparison planner, and saved-formula validation.
 - [comparison-runs.ts](../site/comparison-runs.ts) and [comparison-runs-model.ts](../site/comparison-runs-model.ts):

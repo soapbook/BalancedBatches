@@ -33,12 +33,6 @@ export function initHome({
       ? { query: filter.query, kind: filter.kind }
       : null;
   });
-  element("view-home").innerHTML =
-    `<div class="page-title"><h1>Workspace</h1><a class="button" href="#library/files">Backup &amp; import</a></div>
-    <section class="home-recent" id="home-recent" aria-labelledby="home-recent-title" hidden><h2 id="home-recent-title">Recent tools in this tab</h2><div class="button-row" id="home-recent-links"></div></section>
-    <div class="home-layout"><section class="panel home-saved" aria-labelledby="home-saved-title"><h2 id="home-saved-title">Saved work</h2><div class="home-filters" id="home-filters"><label class="field">Find saved work<input id="home-search" type="search" maxlength="500" placeholder="Name, ingredient, or notes"></label><label class="field">Show<select id="home-kind"><option value="all">All saved work</option><option value="formula">Formulas</option><option value="batch">Batch records</option><option value="comparison">Comparisons</option></select></label></div><p class="caption" id="home-count" role="status"></p><div id="home-results"></div><button class="button" id="home-more" hidden>Show more</button><p id="home-error" class="error" role="status" hidden></p></section>
-    <aside class="home-tools" aria-label="Formulation and reference"><section class="panel home-tool-panel"><h2>Formulation tools</h2><a href="#start"><strong>First batch guide</strong><span>Prepare a batch, weigh ingredients, and record observations.</span></a><a href="#ingredients/workbench"><strong>Formula workbench</strong><span>Change ingredients and proportions.</span></a><a href="#scents"><strong>Scent studio</strong><span>Set blend proportions and calculate trial weights.</span></a></section><section class="panel home-tool-panel"><h2>Recipes and reference</h2><div class="home-recipe-links"><a href="#compare">Deodorants</a><a href="#lotions">Lotions</a><a href="#balms">Balms &amp; butters</a></div><a href="#ingredients/library"><strong>Ingredient library</strong><span>Look up ingredient uses and handling notes.</span></a><a href="#practice"><strong>Research &amp; practice</strong><span>Methods, evidence, and calculations.</span></a></section></aside></div>
-    <p class="caption home-storage-note">Saved work stays in this browser. Drafts survive a refresh in this tab. Save or download them before closing the tab or changing site addresses. <a href="#library/files">Manage backups</a></p>`;
   const search = element<HTMLInputElement>("home-search"),
     kind = element<HTMLSelectElement>("home-kind");
   search.value = filters.query;
@@ -65,7 +59,7 @@ export function initHome({
             .join("")}</ul>`
         : total
           ? `<div class="home-empty"><h3>No saved work matches</h3><p>Try another word or show all entry types.</p><button class="button" id="home-clear">Clear search and filters</button></div>`
-          : `<div class="home-empty"><h3>No saved work yet</h3><p>Use the <a href="#start">first batch guide</a> or <a href="#ingredients/workbench">formula workbench</a> to begin. Save formulas, batch records, and comparisons to find them here.</p><a href="#library/files">Import an existing workspace backup</a></div>`;
+          : `<div class="home-empty"><h3>No saved work yet</h3><p>Your saved formulas, batch records, and comparisons will appear here.</p><a href="#library/files"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Import a backup</a></div>`;
       element("home-results")
         .querySelectorAll<HTMLButtonElement>("[data-home-study]")
         .forEach((button) =>
@@ -112,7 +106,7 @@ export function initHome({
     writeTabState(storage, recentKey, recent);
     element("home-recent").hidden = !recent.length;
     element("home-recent-links").innerHTML = recent
-      .map((path) => `<a class="button" href="#${path}">${esc(toolName(path)!)}</a>`)
+      .map((path) => `<a href="#${path}">${esc(toolName(path)!)}</a>`)
       .join("");
   }
   onWorkspaceChange(renderSaved);

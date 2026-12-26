@@ -661,7 +661,7 @@ i {
   letter-spacing: 0.1em;
   margin: 0 12px 7px;
 }
-@media (max-height: 910px) {
+@media (max-height: 940px) {
   .sidebar {
     padding-block: 18px 10px;
   }
@@ -688,140 +688,19 @@ i {
     margin-top: 12px;
   }
 }
-.home-recent {
-  margin-bottom: 24px;
-}
-.home-recent h2 {
-  font-size: 0.875rem;
-  margin-bottom: 10px;
-  color: var(--muted);
-}
-.home-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr);
-  gap: 24px;
-  align-items: start;
-}
-.home-saved,
-.home-tool-panel {
-  padding: 24px;
-  min-width: 0;
-}
-.home-saved > h2,
-.home-tool-panel > h2 {
-  font-size: 1.125rem;
-  margin-bottom: 20px;
-}
-.home-filters {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 12px;
-}
-#home-count {
-  margin: 12px 0;
-}
-.home-work-list {
-  padding: 0;
-  margin: 0 0 16px;
-  list-style: none;
-}
-.home-work-list li + li {
-  border-top: 1px solid var(--border);
-}
-.home-work-list :is(a, button) {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  width: 100%;
-  min-height: 44px;
-  padding: 14px 10px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  box-shadow: none;
-  color: var(--ink);
-  font-size: 1rem;
-  text-align: left;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-.home-work-list :is(a, button):hover {
-  background: var(--surface-muted);
-}
-.home-work-kind {
-  color: var(--link);
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-.home-tools {
-  display: grid;
-  gap: 20px;
-}
-.home-tool-panel > a {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 0;
-  text-decoration: none;
-  border-top: 1px solid var(--border);
-}
-.home-tool-panel > a span {
-  font-size: 0.8125rem;
-  color: var(--muted);
-}
-.home-tool-panel > a:hover strong {
-  text-decoration: underline;
-}
-.home-recipe-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  margin: -8px 0 12px;
-}
-.home-recipe-links a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-}
-.home-empty {
-  padding: 12px 0;
-  line-height: 1.6;
-}
-.home-empty h3 {
-  font-size: 1rem;
-  margin-bottom: 8px;
-}
-.home-empty p {
-  margin-bottom: 16px;
-}
-.home-storage-note {
-  margin-top: 24px;
-  max-width: 85ch;
-}
-@media (max-width: 1100px) {
-  .home-layout {
-    grid-template-columns: minmax(0, 1fr);
+@media (min-width: 1025px) and (max-height: 768px) and (pointer: fine) {
+  .sidebar {
+    padding-block: 14px 8px;
   }
-  .home-tools {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .sidebar nav {
+    margin-block: 12px 4px;
   }
-}
-@media (max-width: 599px) {
-  .home-tools,
-  .home-filters {
-    grid-template-columns: minmax(0, 1fr);
+  .sidebar nav a {
+    min-height: 30px;
+    padding-block: 4px;
   }
-  .home-saved,
-  .home-tool-panel {
-    padding: 20px;
-  }
-  .home-recent .button-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .home-recent .button {
-    text-align: center;
+  .nav-group-title {
+    margin-bottom: 5px;
   }
 }
 .workspace {
@@ -4747,6 +4626,7 @@ table,
 
 .theme-control {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   border-top: 1px solid var(--sidebar-border);
@@ -5642,7 +5522,7 @@ textarea {
     transform: translateY(2px);
     box-shadow: none;
   }
-  :is(.starter-check, .home-tool-panel > a, .home-work-list a, .home-work-list button) {
+  .starter-check {
     transition:
       background-color 150ms,
       box-shadow 150ms;
@@ -5654,25 +5534,6 @@ textarea {
   .starter-check:has(input:focus-visible) {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
-  }
-  .home-tool-panel > a {
-    position: relative;
-    padding: 14px 30px 14px 10px;
-    border-radius: 6px;
-  }
-  .home-tool-panel > a::after {
-    content: "↗";
-    position: absolute;
-    right: 10px;
-    top: 14px;
-    color: var(--accent);
-    transition: transform 150ms;
-  }
-  .home-tool-panel > a:is(:hover, :focus-visible) {
-    background: var(--accent-surface);
-  }
-  .home-tool-panel > a:is(:hover, :focus-visible)::after {
-    transform: translate(2px, -2px);
   }
   .stack [data-stack-ingredient] {
     transition:
