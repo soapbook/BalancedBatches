@@ -174,7 +174,7 @@ export function initCosmetics({
           "Make a fresh A/B/C set on another day using the same method.",
         ];
     $(`view-${kind}`).innerHTML = `
-      <div class="page-title"><div><p class="eyebrow">${lotion ? "LOTIONS" : "BALMS & BODY BUTTERS"}</p><h1>${lotion ? "Lotion recipes" : "Balms and body butters"}</h1><p>${lotion ? "Adjust a recipe and compare small batches." : "Adjust a balm or butter and compare its texture."}</p></div><div class="button-row"><button class="button primary" id="${id("prepare")}">Open base batch record</button><button class="button" id="${id("export-batch")}">Download base batch CSV</button></div></div>
+      <div class="page-title"><div><h1>${lotion ? "Lotion recipes" : "Balms and body butters"}</h1><p>${lotion ? "Adjust a recipe and compare small batches." : "Adjust a balm or butter and compare its texture."}</p></div><div class="button-row"><button class="button primary" id="${id("prepare")}">Open base batch record</button><button class="button" id="${id("export-batch")}">Download base batch CSV</button></div></div>
       <p class="caption recipe-context">Working recipe: <strong id="${id("context")}"></strong> · <a href="#${kind}/calculator">Change recipe or size</a></p>
       ${screenNavigation(`${lotion ? "Lotion" : "Balm"} screens`, [
         [id("recipes"), "Recipes"],

@@ -8,6 +8,10 @@ Universal (CC0-1.0.txt). This covers the logo and favicon in site/mark.svg,
 the navigation icon artwork in site/index.html, and the recipe process
 illustrations in site/starter-graphics.ts.
 
+DM Sans (Latin variable weight, @fontsource-variable/dm-sans 6.0.0)
+is distributed under the SIL Open Font License 1.1. See DM-Sans-OFL.txt
+in the published site or site/public/DM-Sans-OFL.txt in the source.
+
 The written research, reference data, and user-created workspace records
 are outside these grants. Third-party source material and dependencies
 remain subject to their respective terms.

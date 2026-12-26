@@ -371,7 +371,7 @@ export function initProduction({
         JSON.stringify(f.items) === JSON.stringify(record.formula.items),
     );
     $("view-production").innerHTML = `
-      <div class="page-title"><div><p class="eyebrow">BATCH RECORDS</p><h1>Batch records</h1><p>Plan quantities, record actual weights, and track costs and yield.</p></div><span class="badge" id="production-save-status"></span></div>
+      <div class="page-title"><div><h1>Batch records</h1><p>Plan quantities, record actual weights, and track costs and yield.</p></div><span class="badge" id="production-save-status"></span></div>
       ${screenNavigation("Batch record screens", [
         ["production-batches", "All batches"],
         ["production-overview", "Overview"],

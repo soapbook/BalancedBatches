@@ -17,7 +17,8 @@ limits visible. Keep the source detail link distinct from the external original.
 ## Navigation and layout
 
 - Group workspace, formulation, and reference tools consistently in the sidebar and the narrow
-  **Workspace** selector. On short screens, let the sidebar links scroll independently.
+  **Workspace** selector. On short screens, let the sidebar links scroll independently between
+  tool search and the theme selector. On phones, the magnifying glass opens **Find a tool**.
 - Give a screen its own shareable route and update the document title on navigation. Keep shared
   controls mounted when switching screens. Preserve screen-specific reading positions through
   reload and Back/Forward navigation.
@@ -75,8 +76,10 @@ The Theme selector offers **Auto**, **Light**, and **Dark**. **Auto** follows th
 preference during a visit. A manual choice persists separately from workspace records. The
 document head applies the initial preference before styles load. [Theme code](../site/theme.ts)
 
-Use the shared color variables and component styles. Teal marks focus and selection. Use light
-colors and omit shadows in print. The same SVG balance mark serves as the sidebar icon and favicon.
+Use the shared color variables and component styles. Violet marks primary actions and the current
+workspace. Teal marks focus, the current screen, and the active guide step. The site serves
+DM Sans locally with a system fallback. Use light colors and omit shadows in print.
+The same SVG balance mark serves as the sidebar icon and favicon.
 Keep the Balanced Batches name as text in the home link. [Styles](../site/styles.css) ·
 [Logo](../site/mark.svg)
 
