@@ -15,6 +15,11 @@ Use the sidebar or **Find a tool** to open a page. On a phone, tap the magnifyin
 search or choose a page from the menu beside it. Use **Screen** to switch worksheets when
 available. You can also append a route from the table to the workspace URL.
 
+**Find a tool** also opens individual screens. Try “workbench”, “weigh”, “backup” or “lotion
+calculator”. Search looks at tool and screen names and common tasks. To find your own formulas,
+batches, or notes, use **Saved work** on Workspace home. Press Ctrl+K or ⌘K to open tool search,
+use the arrow keys to move through results, and press Enter to open one or Esc to close.
+
 | Page                 | Route          | Use it for                                          |
 | -------------------- | -------------- | --------------------------------------------------- |
 | Workspace home       | `#home`        | Find saved work and return to recent tools          |

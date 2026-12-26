@@ -59,7 +59,7 @@ export function initHome({
             .join("")}</ul>`
         : total
           ? `<div class="home-empty"><h3>No saved work matches</h3><p>Try another word or show all entry types.</p><button class="button" id="home-clear">Clear search and filters</button></div>`
-          : `<div class="home-empty"><h3>No saved work yet</h3><p>Your saved formulas, batch records, and comparisons will appear here.</p><a href="#library/files"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Import a backup</a></div>`;
+          : `<div class="home-empty empty-folder"><h3>No saved work yet</h3><p>Your saved formulas, batch records, and comparisons will appear here.</p><a href="#library/files"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Import a backup</a></div>`;
       element("home-results")
         .querySelectorAll<HTMLButtonElement>("[data-home-study]")
         .forEach((button) =>

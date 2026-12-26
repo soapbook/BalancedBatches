@@ -160,7 +160,8 @@ export function initLibrary({
       $("library-filters").hidden = ws.formulas.length === 0;
       renderFilterChips();
       if (!ws.formulas.length) $("library-active-filters").hidden = true;
-      $("library-count").textContent = `${ws.formulas.length} FORMULAS`;
+      $("library-count").textContent =
+        `${ws.formulas.length} ${ws.formulas.length === 1 ? "FORMULA" : "FORMULAS"}`;
       $("library-list").innerHTML = families.length
         ? families
             .map((f) => {
@@ -177,7 +178,7 @@ export function initLibrary({
             .join("")
         : ws.formulas.length
           ? '<div class="library-empty"><h3>No formulas match these filters</h3><p>Try another search or include archived formulas.</p><button class="button" id="library-clear-filters">Show all formulas</button></div>'
-          : '<div class="library-empty"><h3>No formulas saved yet</h3><p>Save a recipe from the <a href="#ingredients/workbench">formula workbench</a> or a batch record to start your library. You can also <a href="#library/files">import a workspace backup</a>.</p></div>';
+          : '<div class="library-empty empty-folder"><h3>No formulas saved yet</h3><p>Save your first recipe from the <a href="#ingredients/workbench">formula workbench</a> or a <a href="#production/batches">batch record</a> to start tracking versions.</p><a class="button" href="#library/files">Import a workspace backup</a></div>';
       document.getElementById("library-clear-filters")?.addEventListener("click", () => {
         $<HTMLInputElement>("library-search").value = "";
         $<HTMLSelectElement>("library-category").value = "all";

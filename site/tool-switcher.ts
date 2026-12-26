@@ -1,44 +1,69 @@
 import { element, required } from "./dom.ts";
+import { navigationKey } from "./navigation-model.ts";
+import { findTools } from "./tool-search.ts";
 
-/** Search the same destinations as the sidebar without disturbing any mounted drafts. */
 export function initToolSwitcher() {
   const trigger = element<HTMLButtonElement>("tool-switcher-open");
   const dialog = element<HTMLDialogElement>("tool-switcher");
   const search = element<HTMLInputElement>("tool-search");
   const results = element("tool-results");
   const count = element("tool-result-count");
-  const destinations = [...document.querySelectorAll<HTMLAnchorElement>(".sidebar nav a")].map(
-    (link) => ({
-      title: required(link.textContent).trim().replace(/\s+/g, " "),
-      group: link.closest<HTMLElement>(".nav-group")?.dataset.navGroup ?? "",
-      href: link.hash,
-      icon: link.querySelector("svg")?.cloneNode(true),
-    }),
-  );
+  const sidebar = [...document.querySelectorAll<HTMLAnchorElement>(".sidebar nav a")];
+  const destinations = sidebar.map((link) => ({
+    path: link.hash.slice(1),
+    title: required(link.textContent).trim().replace(/\s+/g, " "),
+    group: link.closest<HTMLElement>(".nav-group")?.dataset.navGroup ?? "",
+  }));
   let returnFocus: HTMLElement | null = null;
   function render() {
-    const words = search.value.trim().toLowerCase().split(/\s+/);
-    const matches = destinations.filter((item) =>
-      words.every((word) => `${item.title} ${item.group}`.toLowerCase().includes(word)),
-    );
+    const searching = search.value.trim() !== "";
+    const current = navigationKey(location.hash);
+    const matches = findTools(destinations, search.value);
     results.replaceChildren();
+    let previousGroup = "";
+    let shown = 0;
     for (const item of matches) {
+      // Mounted screens can be unavailable (for example, results for an invalid plan).
+      // Batch links also carry the current record ID once the editor has opened.
+      const tab =
+        item.target &&
+        document.querySelector<HTMLAnchorElement>(
+          `.screen-links a[data-screen-target="${item.target}"]`,
+        );
+      if (tab && tab.hidden) continue;
+      if (!searching && previousGroup !== item.group) {
+        const heading = document.createElement("h3");
+        heading.textContent = item.group;
+        results.append(heading);
+        previousGroup = item.group;
+      }
       const link = document.createElement("a");
-      link.href = item.href;
+      link.href = tab ? tab.hash : "#" + item.path;
       link.className = "tool-result";
-      if (item.icon) link.append(item.icon.cloneNode(true));
+      const route = item.path.split("/")[0];
+      const icon = sidebar.find((node) => node.hash === "#" + route)?.querySelector("svg");
+      if (icon) link.append(icon.cloneNode(true));
       const title = document.createElement("strong");
       title.textContent = item.title;
-      const group = document.createElement("span");
-      group.textContent = item.group;
-      link.append(title, group);
-      if (location.hash.split("/")[0] === item.href) link.setAttribute("aria-current", "page");
+      link.append(title);
+      if (searching) {
+        const group = document.createElement("span");
+        group.textContent = item.group;
+        link.append(group);
+      }
+      if (current === navigationKey(item.path)) link.setAttribute("aria-current", "page");
+      else if (!item.target && current.split("/")[0] === route)
+        link.setAttribute("aria-current", "location");
       link.addEventListener("click", () => dialog.close("navigate"));
       results.append(link);
+      shown++;
     }
-    count.textContent = matches.length
-      ? `${matches.length} tools · Use Tab or arrow keys to explore`
-      : "No matching tools. Try a product name or research topic.";
+    results.scrollTop = 0;
+    count.textContent = shown
+      ? searching
+        ? `${shown} ${shown === 1 ? "result" : "results"}`
+        : "Try “weigh”, “workbench” or “backup”."
+      : "No matching tools. Try a shorter name or a task like weighing.";
   }
   function open() {
     if (dialog.open) return;
