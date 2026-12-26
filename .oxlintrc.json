@@ -13,7 +13,7 @@
   },
   "overrides": [
     {
-      "files": ["tests/**", "scripts/**", "vite.config.ts"],
+      "files": ["tests/**", "vite.config.ts"],
       "env": {
         "node": true
       }

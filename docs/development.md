@@ -13,7 +13,8 @@ npm ci
 npm run dev
 ```
 
-Vite binds to loopback. Open the URL printed by the development server. Machine-specific service
+Vite binds to loopback. Open the URL printed by the development server. The research report links
+serve the maintained Markdown in both development and production builds. Machine-specific service
 configuration belongs outside Git.
 
 ## Basaltwater development
@@ -40,18 +41,18 @@ stable because saved work follows the browser origin and drafts also follow the 
 
 ## Commands
 
-| Command                             | Purpose                                                        |
-| ----------------------------------- | -------------------------------------------------------------- |
-| `npm run fmt` / `npm run fmt:check` | Format or check source and maintained documentation with oxfmt |
-| `npm run lint` / `npm run lint:fix` | Check or fix supported findings with oxlint                    |
-| `npm run typecheck`                 | Check application, scripts, and tests with strict TypeScript   |
-| `npm test`                          | Run calculation, storage, and source-integrity tests           |
-| `npm run check`                     | Run formatting, type checking, lint, and tests                 |
-| `npm run build`                     | Type-check and build the static site into `dist/`              |
-| `npm run preview`                   | Serve the built site on loopback                               |
+| Command                             | Purpose                                                                 |
+| ----------------------------------- | ----------------------------------------------------------------------- |
+| `npm run fmt` / `npm run fmt:check` | Format or check source and maintained documentation with oxfmt          |
+| `npm run lint` / `npm run lint:fix` | Check or fix supported findings with oxlint                             |
+| `npm run typecheck`                 | Check application, tests, and Vite configuration with strict TypeScript |
+| `npm test`                          | Run calculation, storage, and source-integrity tests                    |
+| `npm run check`                     | Run formatting, type checking, lint, and tests                          |
+| `npm run build`                     | Type-check and build the static site into `dist/`                       |
+| `npm run preview`                   | Serve the built site on loopback                                        |
 
 [package.json](../package.json) and [package-lock.json](../package-lock.json) pin the tooling. Node's
-built-in TypeScript support runs tests and the build script; `tsc` checks their types. The
+built-in TypeScript support runs the tests. `tsc` checks types and Vite builds the site. The
 [GitHub check workflow](../.github/workflows/check.yml) runs installation, checks, and the build
 on pushes to `main`. Run `npm run check` and `npm run build` locally before submitting a pull
 request. The repository's Actions policy allows only push and manual dispatch events. There are no

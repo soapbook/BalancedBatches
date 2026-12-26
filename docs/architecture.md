@@ -86,8 +86,8 @@ Shared modules:
 - [csv.ts](../site/csv.ts), [download-name.ts](../site/download-name.ts), and
   [record-export.ts](../site/record-export.ts): spreadsheet escaping, bounded filenames, and shared
   CSV/print calculations.
-- [scripts/build.ts](../scripts/build.ts) bundles the site and copies the maintained research report
-  and licensing files into `dist/`.
+- [vite.config.ts](../vite.config.ts) bundles the site and emits the maintained research report and
+  licensing files into `dist/`. It also serves the report at the same path during development.
 - [tests](../tests): model, validation, source integrity, storage, export, and glossary regressions.
 
 ## Boundaries worth preserving
