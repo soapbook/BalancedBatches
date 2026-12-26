@@ -83,6 +83,11 @@ The same SVG balance mark serves as the sidebar icon and favicon.
 Keep the Balanced Batches name as text in the home link. [Styles](../site/styles.css) ·
 [Logo](../site/mark.svg)
 
+Create and edit artwork in Inkscape. Keep the SVG shapes and layers editable and avoid embedded
+bitmaps. The [workspace illustration](../site/first-batch.svg) adapts the beaker, whisk, bowl,
+and jar from the [guide sketches](../site/starter-graphics.ts). Check the illustration at both
+the full and compact sizes in light and dark themes.
+
 The First batch guide's original SVG sketches and percentage grid link recipe quantities to
 making steps. Match the ingredient legend and chart colors, and convey weights and percentages
 in text. Keep illustrations responsive with visible labels or accessible descriptions.
