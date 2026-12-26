@@ -21,9 +21,10 @@ export default defineConfig({
     {
       name: "balanced-batches-public-documents",
       configureServer(server) {
+        const reportUrl = `${server.config.base}${report.fileName}`;
         server.middlewares.use(async (request, response, next) => {
           if (
-            request.url?.split("?", 1)[0] !== `/${report.fileName}` ||
+            request.url?.split("?", 1)[0] !== reportUrl ||
             (request.method !== "GET" && request.method !== "HEAD")
           ) {
             next();
